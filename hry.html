@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hry a kvízy zdarma — CERMAT, maturita, přijímačky | NewLife</title>
+  <meta name="description" content="Krátký kvíz ke zkouškám, flashcards z CERMATu, maturity a přijímaček. Zdarma, bez registrace, otestujte si znalosti za 3 minuty." />
+  <link rel="canonical" href="https://studujnewlife.cz/hry.html" />
+  <meta property="og:title" content="Hry a kvízy — protrénujte se na zkoušky zdarma" />
+  <meta property="og:description" content="Flashcards z CERMATu, kvíz na maturitu i přijímačky. Tři minuty, žádná registrace." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./shared/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    "name": "Kvíz na maturitu a CERMAT",
+    "about": "Příprava na maturitní zkoušku a jednotné přijímací zkoušky",
+    "educationalLevel": "secondary education",
+    "isAccessibleForFree": true,
+    "inLanguage": "cs-CZ"
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./index.html" aria-label="NewLife — domů">NEW<span class="lite">LIFE</span><span class="diamond">◆</span></a>
+    <nav class="nav-links" aria-label="Hlavní">
+      <a href="./index.html">Úvod</a>
+      <a href="./dlouhodobe-douceni.html">Doučování</a>
+      <a href="./maturita.html">Maturita</a>
+      <a href="./prijimaci-zkousky.html">Přijímačky</a>
+      <a href="./hry.html" aria-current="page">Hry</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="./index.html#poptavka">Nezávazná poptávka</a>
+    <button class="nav-toggle" aria-label="Otevřít menu" aria-expanded="false">≡</button>
+  </div>
+  <nav class="mobile-menu" aria-label="Mobilní">
+    <a href="./index.html">Úvod</a>
+    <a href="./dlouhodobe-douceni.html">Dlouhodobé doučování</a>
+    <a href="./maturita.html">Maturita</a>
+    <a href="./prijimaci-zkousky.html">Přijímací zkoušky</a>
+    <a href="./cermat.html">CERMAT</a>
+    <a href="./didakticky-test.html">Didaktický test</a>
+    <a href="./cestina-pro-cizince.html">Čeština pro cizince</a>
+    <a href="./firemni-jazykove-kurzy.html">Firemní jazyky</a>
+    <a href="./douceni-pro-skolaky.html">Doučování školáků</a>
+    <a href="./hry.html">Hry &amp; kvízy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container text-center">
+      <span class="eyebrow">Zdarma · bez registrace · 3 minuty</span>
+      <h1>Otestujte si <span style="color:var(--primary-dark)">znalosti ke zkouškám</span></h1>
+      <p class="lead" style="margin: 0 auto;">Kvíz na maturitu a CERMAT, flashcards z přijímaček. Krátké, hravé, užitečné. Žádné účty, žádné cookie zdi.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="grid grid-3 mb-4">
+        <div class="card">
+          <h3>Bez registrace</h3>
+          <p>Žádné účty, žádné e-maily. Otevřete, hrajete, zavřete. Hotovo.</p>
+        </div>
+        <div class="card">
+          <h3>Měříme vaše pokroky lokálně</h3>
+          <p>Nejlepší skóre si pamatuje váš prohlížeč (localStorage). Nic se neposílá k nám na server.</p>
+        </div>
+        <div class="card">
+          <h3>Trvá 3 minuty</h3>
+          <p>Krátký kvíz nebo pár flashcards mezi učením. Tak akorát rozcvička pro mozek.</p>
+        </div>
+      </div>
+
+      <div class="game-wrap">
+        <p class="muted mb-1" data-quiz-best hidden></p>
+        <div class="game-tabs" role="tablist">
+          <button class="game-tab" data-target="panel-quiz" aria-selected="true" role="tab">Kvíz 10 otázek</button>
+          <button class="game-tab" data-target="panel-flash" aria-selected="false" role="tab">Flashcards</button>
+          <button class="game-tab" data-target="panel-slov" aria-selected="false" role="tab">Slovíčka</button>
+        </div>
+
+        <div id="panel-quiz" class="game-panel active" role="tabpanel" data-quiz>
+          <p class="quiz-progress">Otázka 1 z 10</p>
+          <p class="quiz-question">Načítám...</p>
+          <div class="quiz-options"></div>
+          <div class="quiz-result" style="display:none"></div>
+        </div>
+
+        <div id="panel-flash" class="game-panel" role="tabpanel" data-flashcards="cermat">
+          <p class="muted mb-1">Klepnutím kartu otočíte. Odpověď je vzadu.</p>
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">Načítám...</div>
+              <div class="flashcard-face flashcard-back"></div>
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="btn btn-ghost" data-fc-prev>← Předchozí</button>
+            <span class="flashcard-count" data-fc-count>1 / 8</span>
+            <button class="btn btn-primary" data-fc-next>Další →</button>
+          </div>
+        </div>
+
+        <div id="panel-slov" class="game-panel" role="tabpanel" data-flashcards="cestina">
+          <p class="muted mb-1">Slovíčka a gramatika pro cizince — klepnutím odhalíte odpověď.</p>
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">Načítám...</div>
+              <div class="flashcard-face flashcard-back"></div>
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="btn btn-ghost" data-fc-prev>← Předchozí</button>
+            <span class="flashcard-count" data-fc-count>1 / 6</span>
+            <button class="btn btn-primary" data-fc-next>Další →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:2.5rem">
+        <div>
+          <h2>Mini-výzva dne</h2>
+          <p><strong>Otázka:</strong> Kolik bodů celkem lze získat ze dvou testů jednotných přijímacích zkoušek?</p>
+          <p style="opacity:.85;margin-top:.5rem">Tip: Odpověď zítra prozradí nová mini-výzva. Vraťte se. (Správně: 100 bodů — 50 z ČJ + 50 z matematiky.)</p>
+        </div>
+        <div><a class="btn btn-primary btn-lg" href="#panel-quiz">Spustit dnešní kvíz</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container content prose">
+      <h2>Proč se hraním učíte rychleji</h2>
+      <p>Krátká retrieval cvičení (vybavování faktů z paměti) jsou prokazatelně účinnější než pasivní čtení učebnice. Tomu se říká <em>testing effect</em>. Klidně si projděte kvíz třikrát s odstupem dvou dnů — po čtvrtém průchodu si pamatujete víc než když byste si daný odstavec přečetli pětkrát po sobě.</p>
+      <p>Flashcards fungují stejně. Klíčové je, abyste si <strong>odpověď zkusili vybavit</strong> dřív, než kartu otočíte. Tahle malá frikce v hlavě je přesně to, co dělá učení trvalým.</p>
+      <h2>Jak to spojit s reálnou přípravou</h2>
+      <p>Hry jsou rozcvička, ne náhrada přípravy. Pokud potřebujete projít celé okruhy z matematiky, češtinu jako jazyk, čtenářskou gramotnost nebo modelovky CERMATu, ozvěte se. Sestavíme vám program na 4–6 měsíců s lektorem, který vám sedne. <a href="./index.html#poptavka">Pošlete poptávku</a> a do 24 hodin víte, jak na to.</p>
+      <h2>Další volně dostupné materiály</h2>
+      <ul>
+        <li><a href="./cermat.html">Průvodce CERMATem</a> — co dělá, jak funguje hodnocení, kde najít cvičné testy.</li>
+        <li><a href="./didakticky-test.html">Didaktický test</a> — struktura, časomíra, povolené pomůcky.</li>
+        <li><a href="./maturita.html">Maturita 2026</a> — termíny, společná i profilová část, taktika přípravy.</li>
+        <li><a href="./prijimaci-zkousky.html">Přijímací zkoušky na SŠ</a> — jednotné testy, harmonogram, percentily.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tinted">
+    <div class="container text-center">
+      <h2>Líbí se vám styl?</h2>
+      <p class="muted mb-3">Naši lektoři učí přesně takhle — krátká cvičení, okamžitá zpětná vazba, žádné mlácení teorie.</p>
+      <a class="btn btn-primary btn-lg" href="./index.html#poptavka">Chci nezávaznou nabídku</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html">NEW<span class="lite">LIFE</span><span class="diamond">◆</span></a>
+        <p>Doučování Newlife s.r.o. — průvodci na cestě ke zkouškám i k chytrému učení.</p>
+      </div>
+      <div class="footer-col"><h4>Služby</h4><ul>
+        <li><a href="./dlouhodobe-douceni.html">Dlouhodobé doučování</a></li>
+        <li><a href="./maturita.html">Maturita</a></li>
+        <li><a href="./prijimaci-zkousky.html">Přijímačky</a></li>
+        <li><a href="./cestina-pro-cizince.html">Čeština pro cizince</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Materiály</h4><ul>
+        <li><a href="./cermat.html">O CERMATu</a></li>
+        <li><a href="./didakticky-test.html">Didaktický test</a></li>
+        <li><a href="./hry.html">Hry &amp; kvízy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Kontakt</h4><ul>
+        <li><a href="mailto:info@studujnewlife.cz">info@studujnewlife.cz</a></li>
+        <li><a href="tel:+420775443244">+420 775 443 244</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-legal">
+      <span>© <span id="year"></span> Doučování Newlife s.r.o.</span>
+      <span><a href="#">Ochrana osobních údajů</a> · <a href="#">Obchodní podmínky</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script defer src="./shared/app.js"></script>
+</body>
+</html>

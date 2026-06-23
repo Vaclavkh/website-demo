@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technický plán rebuildu — Studuj NewLife</title>
+  <meta name="description" content="Plán technické přestavby studujnewlife.cz: Astro, Cloudflare Pages, on-page SEO, Google Ads landing pages a lead form napojený na stávající Nest API." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./shared/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./index.html">NEW<span class="lite">LIFE</span><span class="diamond">◆</span></a>
+    <nav class="nav-links" aria-label="Hlavní">
+      <a href="./index.html">Úvod</a>
+      <a href="./dlouhodobe-douceni.html">Doučování</a>
+      <a href="./maturita.html">Maturita</a>
+      <a href="./prijimaci-zkousky.html">Přijímačky</a>
+      <a href="./hry.html">Hry</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="./index.html#poptavka">Nezávazná poptávka</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">≡</button>
+  </div>
+  <nav class="mobile-menu" aria-label="Mobilní">
+    <a href="./index.html">Úvod</a>
+    <a href="./dlouhodobe-douceni.html">Dlouhodobé doučování</a>
+    <a href="./maturita.html">Maturita</a>
+    <a href="./prijimaci-zkousky.html">Přijímací zkoušky</a>
+    <a href="./cermat.html">CERMAT</a>
+    <a href="./didakticky-test.html">Didaktický test</a>
+    <a href="./cestina-pro-cizince.html">Čeština pro cizince</a>
+    <a href="./firemni-jazykove-kurzy.html">Firemní jazyky</a>
+    <a href="./douceni-pro-skolaky.html">Doučování školáků</a>
+    <a href="./hry.html">Hry &amp; kvízy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Interní dokument · v1</span>
+      <h1>Technický plán: přestavba <code>studujnewlife.cz</code></h1>
+      <p class="lead">Cíl je jednoduchý — landing page tak rychlá, že Google PageSpeed dá 100/100, tak SEO-čistá, že Sermat-keyword bude na první stránce, a tak konverzní, že každá koruna v Ads přivede víc poptávek. Tady je jak.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="content prose">
+      <h2>1. Cílová architektura</h2>
+      <p><strong>Stack:</strong> Astro 5 + Tailwind v4 + TypeScript + content collections + MDX. Hostováno na Cloudflare Pages (free tier, edge cache, sub-50ms TTFB v EU). Lead form posílá <code>POST</code> na stávající Nest API <code>/api/web-inquiries</code>. Žádný vlastní backend pro web — frontend je čistě prezentační vrstva.</p>
+
+      <h3>Proč Astro a ne…?</h3>
+      <ul>
+        <li><strong>Next.js</strong> — výkonný, ale defaultně posílá React runtime. Pro brochure-style stránku zbytečná zátěž. Lighthouse rád to nemá.</li>
+        <li><strong>Eleventy / 11ty</strong> — taky rychlé, ale chybí mu prvotřídní podpora React komponent (chcete-li si někdy odtáhnout islands). Astro má obojí.</li>
+        <li><strong>Hugo</strong> — nejrychlejší build, ale Go templating je pro tým zvyklý na React méně přívětivý.</li>
+        <li><strong>WordPress + Elementor</strong> — to, co teď máte. Nejistá rychlost, plug-iny stárnou, SEO závisí na buildu.</li>
+      </ul>
+      <p>Astro vyhrává protože: ships <strong>0&nbsp;kB JS by default</strong>, partial hydration (islands) pro mini-hry, native MDX pro content collections (každý keyword = jeden MDX), built-in Image optimization (AVIF/WebP), sitemap, RSS, integrace s React/Tailwind/Shadcn (pokud někdy budete chtít).</p>
+
+      <h2>2. Skóre, kterých se chceme dotknout</h2>
+      <ul>
+        <li><strong>Lighthouse Performance ≥ 98</strong> na mobilu (4G simulace).</li>
+        <li><strong>Largest Contentful Paint &lt; 1.5&nbsp;s</strong>, <strong>CLS &lt; 0.02</strong>, <strong>INP &lt; 100&nbsp;ms</strong>.</li>
+        <li><strong>Total page weight &lt; 80&nbsp;kB</strong> (HTML + CSS + 1 hero obrázek WebP).</li>
+        <li><strong>JS payload &lt; 5&nbsp;kB</strong> na běžné landing page (pouze form + nav). Hry-stránka jediná drží více.</li>
+        <li><strong>Core Web Vitals zelené</strong> v CrUX reportu po měsíci provozu.</li>
+      </ul>
+
+      <h2>3. SEO — strategie po klíčových slovech</h2>
+      <p>Každé hlavní klíčové slovo dostane vlastní URL s ~1500 slovy užitečného obsahu, FAQ sekcí (FAQPage schema) a interní lince na poptávkový formulář. Žádné duplicity, žádné keyword stuffing.</p>
+      <table style="width:100%; border-collapse: collapse; font-size: 0.92rem;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--slate-200); text-align:left;">
+            <th style="padding: 0.6rem 0;">Keyword</th>
+            <th>URL</th>
+            <th>Intent</th>
+            <th>Schema</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">dlouhodobé doučování</td><td><code>/dlouhodobe-douceni</code></td><td>commercial</td><td>Service + FAQ</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">maturita</td><td><code>/maturita</code></td><td>informational → commercial</td><td>Course + FAQ</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">přijímací zkoušky na SŠ</td><td><code>/prijimaci-zkousky</code></td><td>informational</td><td>Course + FAQ</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">cermat</td><td><code>/cermat</code></td><td>informational</td><td>FAQ + Article</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">didaktický test</td><td><code>/didakticky-test</code></td><td>informational</td><td>FAQ + HowTo</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">čeština pro cizince</td><td><code>/cestina-pro-cizince</code></td><td>commercial</td><td>Service + Course</td></tr>
+          <tr style="border-bottom: 1px solid var(--slate-100);"><td style="padding:0.6rem 0;">firemní jazykové kurzy</td><td><code>/firemni-jazykove-kurzy</code></td><td>commercial</td><td>Service + LocalBusiness</td></tr>
+          <tr><td style="padding:0.6rem 0;">doučování pro školáky</td><td><code>/douceni-pro-skolaky</code></td><td>commercial</td><td>Service + FAQ</td></tr>
+        </tbody>
+      </table>
+
+      <h3>On-page checklist (každá landing)</h3>
+      <ul>
+        <li>Unikátní <code>&lt;title&gt;</code> 50–60 znaků + <code>&lt;meta description&gt;</code> 140–160 znaků s CTA frází.</li>
+        <li>Jeden <code>&lt;h1&gt;</code>, logická hierarchie h2/h3.</li>
+        <li>JSON-LD: <code>Organization</code> + <code>BreadcrumbList</code> + per-page <code>FAQPage</code>/<code>Service</code>/<code>Course</code>.</li>
+        <li>Open Graph + Twitter Card s vlastním OG obrázkem 1200×630.</li>
+        <li>Hreflang <code>cs-CZ</code> (zatím jednojazyčné).</li>
+        <li>Canonical URL.</li>
+        <li>Vnitřní linky mezi tématy (cermat ↔ didaktický test ↔ maturita).</li>
+        <li>Slovník 1300–1600 slov, FAQ s 5–7 reálnými otázkami.</li>
+      </ul>
+
+      <h2>4. Google Ads → Landing page</h2>
+      <p>Pravidlo: <strong>1 ad group = 1 landing</strong>. Žádné posílání všech proklicků na homepage. Konkrétně:</p>
+      <ul>
+        <li><strong>Cermat / didaktický test / maturita</strong> kampaně → kontextová landing s explanací + soft CTA na přípravu.</li>
+        <li><strong>Doučování / dlouhodobé doučování</strong> → komerční landing s formulářem nad foldem.</li>
+        <li><strong>Čeština pro cizince</strong> → bilingvální headline (CZ + EN sublabel), formulář se přepínačem online/offline.</li>
+      </ul>
+      <p><strong>Quality Score boost:</strong> shoda <em>headline ↔ keyword ↔ H1 ↔ first paragraph</em>. Tím šetříme CPC i bez bidu navíc.</p>
+      <p><strong>Tracking:</strong> GTM kontejner s consent mode v2 (GDPR), Google Ads conversion na submit formuláře, plus měření <code>scroll &gt; 75 %</code> a <code>video play</code> jako mikrokonverze.</p>
+
+      <h2>5. Lead form (jediný runtime kód)</h2>
+      <p>Formulář posílá přesně tento payload na existující veřejný endpoint:</p>
+      <pre style="background: var(--slate-900); color:#E2E8F0; padding:1rem; border-radius: var(--radius-md); overflow-x:auto; font-size: 0.85rem; line-height: 1.55;"><code>POST https://api.studujnewlife.cz/api/web-inquiries
+Content-Type: application/json
+
+{
+  "email": "...",
+  "payer_name": "...",
+  "payer_relation": "self|parent|company|other",
+  "phone": "...",
+  "subject": "Matematika",
+  "lesson_length": 60,
+  "number_of_lessons": 10,
+  "student_name": "...",
+  "form": "online|in_person",
+  "customer_notes": "..."
+}</code></pre>
+      <p>Rate-limit je už na backendu (20/h per IP, 5/15min per e-mail). Frontend dělá jen klientskou validaci + pretty error/success state. Žádné cookies, žádné session — bezstavové.</p>
+
+      <h2>6. Mini-hry — flashcards &amp; kvízy</h2>
+      <p>Účel: zvýšit time-on-page, vzdělat návštěvníka, jemný upsell na placené doučování. Stránka <code>/hry</code> drží <strong>všechen game JS</strong> (~10&nbsp;kB), takže ostatní landing pages zůstávají leancí. Komponenty v Astro jsou implementované jako <code>client:visible</code> islands — render serverem, hydratace až když projdou viewportem.</p>
+      <ul>
+        <li>Flashcards: tří sady (Cermat, Přijímačky, Maturita), JSON s otázkami, klient drží pouze stav indexu.</li>
+        <li>Kvíz: 5 otázek, výsledek &gt; 80 % zobrazí soft CTA „Skvěle připraven/a — pojďme to dotáhnout“; &lt; 50 % „Pár hodin doučování a stíháte to“.</li>
+        <li>Žádný backend pro skóre — anonymní. Volitelně Plausible event pro analytiku.</li>
+      </ul>
+
+      <h2>7. Komponenty &amp; konzistence</h2>
+      <p>Sdílené Astro komponenty: <code>SiteHeader</code>, <code>SiteFooter</code>, <code>LeadForm</code>, <code>TestimonialGrid</code>, <code>FAQ</code>, <code>KeywordCard</code>, <code>Callout</code>. Každá landing si je importuje. Brand tokeny v <code>tailwind.config.js</code> sdílí stejné hex hodnoty jako admin (<code>#49C0B6</code>, <code>#2D2D2D</code>) — vizuální shoda napříč produkty.</p>
+
+      <h2>8. SEO pro AI crawlery (LLM-friendly)</h2>
+      <ul>
+        <li>Semantický HTML (žádné <code>div soup</code>), jasné <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>.</li>
+        <li><code>robots.txt</code> explicitně povoluje <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>PerplexityBot</code> — chceme být v odpovědích.</li>
+        <li><code>/llms.txt</code> a <code>/llms-full.txt</code> s mapou obsahu (proposed standard).</li>
+        <li>Schema.org markup → strukturovaná data pro AI snippets.</li>
+        <li>Faktické tvrzení vždy s číselným údajem nebo zdrojem (důvěryhodnost pro AI re-ranking).</li>
+      </ul>
+
+      <h2>9. Doplňkový stack</h2>
+      <ul>
+        <li><strong>Analytics:</strong> Plausible (sebehostovaný nebo cloud) — 1&nbsp;kB skript, GDPR-clean, žádný cookie banner.</li>
+        <li><strong>Ads/marketing tag:</strong> Google Tag Manager s consent mode v2, lazy-loaded po interakci.</li>
+        <li><strong>A/B testing:</strong> GrowthBook self-hosted nebo PostHog cloud — server-side variant assignment, nezpomaluje LCP.</li>
+        <li><strong>Forms anti-spam:</strong> Cloudflare Turnstile (free, neviditelný, lepší než reCAPTCHA).</li>
+        <li><strong>Image:</strong> Astro <code>&lt;Image&gt;</code> + AVIF, srcset, lazy-loading, explicit width/height (CLS = 0).</li>
+        <li><strong>Fonts:</strong> Lexend self-hosted v2 weights (400, 700), subset <code>latin-ext</code>, preload jen 400.</li>
+        <li><strong>Sitemap + RSS:</strong> automaticky z content collections.</li>
+        <li><strong>CMS (opt):</strong> Decap CMS (free, git-based) nebo Tina pokud potřeba editor — jinak stačí MDX v repu.</li>
+      </ul>
+
+      <h2>10. Deployment + CI</h2>
+      <ul>
+        <li>GitHub repo <code>studuj-newlife-web</code> oddělený od admin monorepa (rychlejší build, jasná hranice).</li>
+        <li>PR preview deployments na Cloudflare Pages (každý branch = subdoména).</li>
+        <li>CI gate: Lighthouse CI s thresholdem ≥ 95, blokuje merge při regresi.</li>
+        <li>Týdenní cron: PageSpeed Insights API → Slack notifikace, pokud spadne pod 95.</li>
+      </ul>
+
+      <h2>11. Migrace + redirects</h2>
+      <ul>
+        <li>301 redirects ze starých URL → nové (vyexportovat sitemap ze stávajícího webu, namapovat ručně).</li>
+        <li>Stejný <code>robots.txt</code> + nové <code>sitemap.xml</code> hned po nasazení do Search Console.</li>
+        <li>Týden po nasazení: kontrola crawl errors, indexability v GSC.</li>
+      </ul>
+
+      <h2>12. Roadmap (8 týdnů)</h2>
+      <div class="timeline">
+        <div class="timeline-step"><span class="timeline-num">1</span><div><h4>Týden 1 — Design tokens + komponenty</h4><p>Astro scaffold, brand tokeny, sdílené komponenty (header/footer/form), testovací landing.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">2</span><div><h4>Týden 2–3 — Content collections</h4><p>9 landing pages v MDX, FAQ data, OG obrázky, JSON-LD generátor.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">3</span><div><h4>Týden 4 — Hry &amp; testy</h4><p>Flashcards + kvízy island, A/B varianty CTA.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">4</span><div><h4>Týden 5 — Integrace</h4><p>Lead form → existující Nest API, GTM consent mode v2, Turnstile, Plausible.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">5</span><div><h4>Týden 6 — QA + Lighthouse</h4><p>Mobile/desktop audit, Axe a11y, BrowserStack cross-browser, PageSpeed.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">6</span><div><h4>Týden 7 — Migrace</h4><p>Redirects, sitemap, Search Console, soft launch.</p></div></div>
+        <div class="timeline-step"><span class="timeline-num">7</span><div><h4>Týden 8 — Ads switchover</h4><p>Vypnout staré landing v kampaních, přepnout na nové URL, monitorovat Quality Score.</p></div></div>
+      </div>
+
+      <h2>13. Demo, co máte teď v ruce</h2>
+      <p>Tato složka <code>website-demo/</code> obsahuje hand-written HTML/CSS/JS verzi cílového designu. <strong>Nejde o produkční kód</strong> — slouží k validaci layoutu, brandu, copy struktury a UX toku. Produkce se postaví v Astru se stejným vizuálním výsledkem, ale s automatickými optimalizacemi (image pipeline, CSS minifying, sitemap, schema generators).</p>
+
+      <blockquote>Pokud demo schválíte, další krok je <strong>repo skelet v Astru</strong> a stěhování copy do MDX. Odhad na funkční preview prostředí: 5 pracovních dnů.</blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html">NEW<span class="lite">LIFE</span><span class="diamond">◆</span></a>
+        <p>Doučování Newlife s.r.o. — průvodci na cestě ke zkouškám i k chytrému učení.</p>
+      </div>
+      <div class="footer-col"><h4>Služby</h4><ul>
+        <li><a href="./dlouhodobe-douceni.html">Dlouhodobé doučování</a></li>
+        <li><a href="./maturita.html">Maturita</a></li>
+        <li><a href="./prijimaci-zkousky.html">Přijímačky</a></li>
+        <li><a href="./cestina-pro-cizince.html">Čeština pro cizince</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Materiály</h4><ul>
+        <li><a href="./cermat.html">O CERMATu</a></li>
+        <li><a href="./didakticky-test.html">Didaktický test</a></li>
+        <li><a href="./hry.html">Hry &amp; kvízy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Kontakt</h4><ul>
+        <li><a href="mailto:info@studujnewlife.cz">info@studujnewlife.cz</a></li>
+        <li><a href="tel:+420775443244">+420 775 443 244</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-legal">
+      <span>© <span id="year"></span> Doučování Newlife s.r.o.</span>
+      <span><a href="#">Ochrana osobních údajů</a> · <a href="#">Obchodní podmínky</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script defer src="./shared/app.js"></script>
+</body>
+</html>
