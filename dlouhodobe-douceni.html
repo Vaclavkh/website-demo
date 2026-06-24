@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dlouhodobé doučování — stabilní lektor na celý školní rok | NewLife</title>
-  <meta name="description" content="Dlouhodobé doučování s ověřeným lektorem týdně po celý školní rok. Matematika, čeština, jazyky, fyzika. Online i osobně. Pošlete nezávaznou poptávku do 24 hodin." />
+  <title>Dlouhodobé doučování — stabilní lektor celý školní rok | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Dlouhodobé doučování s ověřeným lektorem týdně po celý školní rok. Matematika, čeština, jazyky, fyzika. Online i osobně. Poptávka do 24 h." />
   <link rel="canonical" href="https://studujnewlife.cz/dlouhodobe-douceni.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/dlouhodobe-douceni.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Dlouhodobé doučování — stabilní průvodce školou celý rok" />
   <meta property="og:description" content="Týdenní doučování s vybraným lektorem. Matematika, čeština, jazyky i fyzika pro ZŠ a SŠ. Ozveme se do 24 hodin." />
   <meta property="og:url" content="https://studujnewlife.cz/dlouhodobe-douceni.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/dlouhodobe-douceni.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/dlouhodobe-douceni.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
   <script type="application/ld+json">
@@ -62,6 +67,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -91,23 +97,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Dlouhodobé doučování</span></nav>
         <span class="eyebrow">Týdenní rytmus · Stejný lektor celý rok</span>
         <h1><span class="h-thin">Dlouhodobé doučování, které</span> <span class="ink-underline"><span class="h-bold">posune školní rok</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 12, 120 6 S 190 4, 198 8"/></svg></span>.</h1>
-        <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst od září: 12 lektorů — startujeme do týdne</span>
+        <span class="capacity-pill" aria-label="Aktuální kapacita"><span aria-hidden="true">📅</span> Volných míst od září: 12 lektorů — startujeme do týdne</span>
         <p class="lead">Stabilní lektor, který vašeho školáka zná, ví, kde se loni zaseklo, a ladí tempo podle školy. Týdně, online nebo osobně, bez závazku.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Najít lektora</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Vyzkoušet kvíz zdarma</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Najít dlouhodobého lektora</a>
+          <a class="btn btn-ghost btn-lg" href="#metodika">Jak vybíráme lektory</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>4 200+</strong> spokojených studentů</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 4 200+ studentů od roku 2013 (interní data NewLife). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -126,19 +134,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Dlouhodobé doučování" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Dlouhodobé doučování" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -157,6 +166,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -255,6 +265,10 @@
         <p>Nejlepší čas začít je září. Druhý nejlepší čas je teď. Pokud čtete tento odstavec v listopadu, ještě je dost prostoru udělat za zbytek pololetí zásadní rozdíl. Pokud čtete v dubnu, je čas připravit půdu pro klidnější další školní rok a využít prázdniny na uzavření nedořešených témat. Doučování není závod, je to dlouhá hra — čím dříve začnete, tím méně intenzivně musíte učit a tím méně stresu zažije rodina.</p>
         <p>Stačí poslat poptávku <a href="#poptavka">formulářem nahoře</a>. Do 24 hodin se vám ozve koordinátorka, doladí detaily a navrhne lektora. První lekce není závazek — pokud nesedne, vyměníme ho a hledáme dál, dokud nenajdeme člověka, se kterým bude vaše dítě rádo sedat každý týden ke stejnému stolu.</p>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Jak vybíráme lektory a měříme úspěšnost</h3>
+        <p>Každý lektor projde vstupním pohovorem, ukázkovou hodinou a referencemi minimálně dvou předchozích studentů. Sledujeme tři vrstvy: odbornost (ověřená vzděláním a zkušební hodinou), pedagogickou empatii (z hodnocení studentů a koordinátorek) a vytrvalost (lektoři, kteří s námi zůstávají déle než rok). Hodnocení 4,9 / 5 vychází z 380 ověřených recenzí na Heureka.cz (2024–2025), počet 4 200+ studentů je interní statistika NewLife od roku 2013.</p>
+      </aside>
     </div>
   </section>
 
@@ -265,13 +279,35 @@
         <h2>Lidé, kteří vás budou učit</h2>
         <p>Ukázka z týmu 180 prověřených lektorů.</p>
       </div>
-      <div class="lektor-row" role="list">
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">HK</div><h3>Hana K.</h3><p class="lektor-spec">Český jazyk · maturita</p><p class="lektor-cred">PedF UK · 8 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">PM</div><h3>Pavel M.</h3><p class="lektor-spec">Matematika ZŠ/SŠ</p><p class="lektor-cred">MFF UK · 6 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">LV</div><h3>Lucie V.</h3><p class="lektor-spec">Angličtina · Cambridge</p><p class="lektor-cred">CPE certifikát · 5 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">MS</div><h3>Martin S.</h3><p class="lektor-spec">Fyzika · matematika</p><p class="lektor-cred">ČVUT FEL · 4 roky s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">OD</div><h3>Olga D.</h3><p class="lektor-spec">Čeština pro cizince</p><p class="lektor-cred">FF UK · 7 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">TH</div><h3>Tomáš H.</h3><p class="lektor-spec">Němčina pro firmy</p><p class="lektor-cred">FF MU · 5 let s NewLife</p></article>
+    </div>
+    <div class="lektor-marquee" aria-label="Lektoři NewLife">
+      <div class="lektor-track" role="list">
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">HK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Hana K.</h3><p class="lektor-tile-spec">Čeština · PedF UK</p><p class="lektor-tile-out">Klára: ČJ 4 → 2 za 2 roky</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">PM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Pavel M.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">LV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Lucie V.</h3><p class="lektor-tile-spec">Angličtina · <span lang="en">Cambridge</span> CPE</p><p class="lektor-tile-out">Adam: AJ 5 → 2 za 18 měsíců</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">MS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Martin S.</h3><p class="lektor-tile-spec">Fyzika · ČVUT FEL</p><p class="lektor-tile-out">Jakub: fyzika 3 → 1</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">OD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Olga D.</h3><p class="lektor-tile-spec">Čeština pro cizince · FF UK</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">TH</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Tomáš H.</h3><p class="lektor-tile-spec">Němčina B2B · FF MU</p><p class="lektor-tile-out">6 lidí v týmu: A2 → B1 za rok</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">HK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Hana K.</h3><p class="lektor-tile-spec">Čeština · PedF UK</p><p class="lektor-tile-out">Klára: ČJ 4 → 2 za 2 roky</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">PM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Pavel M.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">LV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Lucie V.</h3><p class="lektor-tile-spec">Angličtina · <span lang="en">Cambridge</span> CPE</p><p class="lektor-tile-out">Adam: AJ 5 → 2 za 18 měsíců</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">MS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Martin S.</h3><p class="lektor-tile-spec">Fyzika · ČVUT FEL</p><p class="lektor-tile-out">Jakub: fyzika 3 → 1</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">OD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Olga D.</h3><p class="lektor-tile-spec">Čeština pro cizince · FF UK</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">TH</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Tomáš H.</h3><p class="lektor-tile-spec">Němčina B2B · FF MU</p><p class="lektor-tile-out">6 lidí v týmu: A2 → B1 za rok</p></div></article>
+      </div>
+      <div class="lektor-track lektor-track--rev" role="list">
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">JN</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Jan N.</h3><p class="lektor-tile-spec">Matematika 5.–9. tř. · MFF UK</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">EM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Eva M.</h3><p class="lektor-tile-spec">Čeština 6.–9. tř. · PedF UK</p><p class="lektor-tile-out">Nela: ČJ 3 → 1 za 14 měsíců</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">PD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Petr D.</h3><p class="lektor-tile-spec">Angličtina ZŠ · PedF UK</p><p class="lektor-tile-out">Honzík: poprvé v životě jednička</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">RV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Radka V.</h3><p class="lektor-tile-spec">Chemie + biologie · PřF UK</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">BS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Barbora S.</h3><p class="lektor-tile-spec">Matematika 1.–4. tř. · PedF UK</p><p class="lektor-tile-out">Anička: zlomky bez slz</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">KZ</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Karel Z.</h3><p class="lektor-tile-spec">Logické úlohy · MFF UK</p><p class="lektor-tile-out">Pythagoriáda — 5. místo v kraji</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">JN</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Jan N.</h3><p class="lektor-tile-spec">Matematika 5.–9. tř. · MFF UK</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">EM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Eva M.</h3><p class="lektor-tile-spec">Čeština 6.–9. tř. · PedF UK</p><p class="lektor-tile-out">Nela: ČJ 3 → 1 za 14 měsíců</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">PD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Petr D.</h3><p class="lektor-tile-spec">Angličtina ZŠ · PedF UK</p><p class="lektor-tile-out">Honzík: poprvé v životě jednička</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">RV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Radka V.</h3><p class="lektor-tile-spec">Chemie + biologie · PřF UK</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">BS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Barbora S.</h3><p class="lektor-tile-spec">Matematika 1.–4. tř. · PedF UK</p><p class="lektor-tile-out">Anička: zlomky bez slz</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">KZ</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Karel Z.</h3><p class="lektor-tile-spec">Logické úlohy · MFF UK</p><p class="lektor-tile-out">Pythagoriáda — 5. místo v kraji</p></div></article>
       </div>
     </div>
   </section>
@@ -284,22 +320,22 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">📅</div>
+          <div class="icon-wrap"><span aria-hidden="true">📅</span></div>
           <h3>Stálý termín</h3>
           <p>Jedno místo v týdnu, na které dítě počítá. Pravidelnost dělá víc než množství hodin.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🤝</div>
+          <div class="icon-wrap"><span aria-hidden="true">🤝</span></div>
           <h3>Jeden lektor</h3>
           <p>Stejný člověk celý rok. Zná silné stránky, zná ty horší, ladí tempo podle toho, co poslední lekci viděl.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📈</div>
+          <div class="icon-wrap"><span aria-hidden="true">📈</span></div>
           <h3>Měřitelný pokrok</h3>
           <p>Zprávy z lekcí a měsíční shrnutí. Víte, na čem se pracuje a co se zvedlo z trojky na dvojku.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">💸</div>
+          <div class="icon-wrap"><span aria-hidden="true">💸</span></div>
           <h3>Bez závazku</h3>
           <p>Platíte jen odučené hodiny. Pauza, výměna lektora, změna tempa — kdykoli a bez papírů.</p>
         </div>

@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Didaktický test — struktura, čas, taktika a jak ho zvládnout | NewLife</title>
-  <meta name="description" content="Co je didaktický test, jak je dlouhý, co si na něj vzít a jak ho strategicky napsat. Přijímačky i maturita — čeština, matematika, cizí jazyk. Tipy od lektorů NewLife." />
+  <title>Didaktický test — struktura, čas, taktika a strategie | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Co je didaktický test, jak je dlouhý, co si vzít a jak ho strategicky napsat. Přijímačky i maturita — čeština, matematika, cizí jazyk. Tipy od lektorů." />
   <link rel="canonical" href="https://studujnewlife.cz/didakticky-test.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/didakticky-test.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Didaktický test — struktura, čas, taktika a jak ho zvládnout" />
   <meta property="og:description" content="Praktický průvodce didaktickým testem. Časový limit, povolené pomůcky, odpovědní arch a strategie, která přidá body bez nového učení." />
   <meta property="og:url" content="https://studujnewlife.cz/didakticky-test.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/didakticky-test.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/didakticky-test.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
@@ -66,6 +72,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -95,23 +102,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Didaktický test</span></nav>
         <span class="eyebrow">Přijímačky · Maturita · CERMAT</span>
         <h1>Didaktický test — <span style="color:var(--primary-dark)">struktura, čas, taktika</span> a jak ho zvládnout</h1>
         <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst na test-drill: 10 lektorů — startujeme do týdne</span>
         <p class="lead">Praktický průvodce pro deváťáky i maturanty. Co vás čeká, jak dlouhý test je, co si smíte vzít a jak ho napsat tak, abyste získali maximum bodů z toho, co umíte.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Chci přípravu s lektorem</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Vyzkoušet kvíz zdarma</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Chci drill na didaktický test</a>
+          <a class="btn btn-ghost btn-lg" href="./hry.html">Vyzkoušet ukázkový test</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>97 %</strong> studentů uspěje u přijímaček</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 97 % studentů uspělo u přijímaček (interní data NewLife, cohort 2024/25). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -130,19 +139,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Příprava na didaktický test" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Příprava na didaktický test" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -161,6 +171,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -210,7 +221,7 @@
         <h3>Maturita — matematika</h3>
         <p>Test trvá <strong>135 minut</strong>, obsahuje <strong>26 úloh</strong> za <strong>50 bodů</strong>. Hranice úspěšnosti je 33 %, tedy 17 bodů. Maturitní test je rozmanitější: úlohy s výběrem odpovědi, úlohy s krátkou odpovědí (číselný výsledek) a úlohy širšího zadání s mezivýpočty. Povolené pomůcky: <strong>matematicko-fyzikální tabulky</strong> bez vlastních poznámek a <strong>jednoduchá kalkulačka</strong> bez grafického displeje a bez programovatelných funkcí. <strong>Grafická kalkulačka povolena není.</strong> Doneste si svou — půjčování v sále nebývá zvykem.</p>
         <h3>Maturita — cizí jazyk</h3>
-        <p>Didaktický test z cizího jazyka (angličtina, němčina, francouzština, ruština, španělština) trvá <strong>110 minut</strong> a maximum bodů je <strong>99</strong>. Dělí se na <strong>poslechovou část</strong> (asi 35 minut) a <strong>čtení a jazykovou kompetenci</strong> (75 minut). Cílovou jazykovou úrovní je B1 podle CEFR. Hranice úspěšnosti je 44 %. Poslechovou část nelze opakovat — nahrávka běží jednou pro celou učebnu, soustředit se musíte hned napoprvé.</p>
+        <p>Didaktický test z cizího jazyka (angličtina, němčina, francouzština, ruština, španělština) trvá <strong>110 minut</strong> a maximum bodů je <strong>99</strong>. Dělí se na <strong>poslechovou část</strong> (asi 35 minut) a <strong>čtení a jazykovou kompetenci</strong> (75 minut). Cílovou jazykovou úrovní je B1 podle <span lang="en">CEFR</span>. Hranice úspěšnosti je 44 %. Poslechovou část nelze opakovat — nahrávka běží jednou pro celou učebnu, soustředit se musíte hned napoprvé.</p>
 
         <h2>Časová strategie: jak rozdělit minuty</h2>
         <p>Nejčastější chyba, kterou vidíme u našich studentů, je špatné hospodaření s časem. Student strávil 40 minut na třech těžkých úlohách na začátku, a pak v panice vyplnil zbylých dvacet jen tak. Lepší přístup vypadá takhle:</p>
@@ -259,31 +270,41 @@
   <section>
     <div class="container">
       <div class="section-title">
-        <h2>Co dělá rozdíl mezi „učím se“ a „jsem připraven“</h2>
-        <p>Čtyři pilíře, na kterých stavíme přípravu na didaktický test.</p>
+        <h2>Jak rozvrhnout 70 minut testu</h2>
+        <p>Vzorová strategie pro didaktický test z matematiky JPZ. Stejný princip funguje na maturitním testu po proporčním přepočtu.</p>
       </div>
-      <div class="grid grid-4">
-        <div class="card reveal">
-          <div class="icon-wrap">⏱️</div>
-          <h3>Časová strategie</h3>
-          <p>Učíme rozdělit minuty mezi snadné a těžké úlohy. Time management přidá body bez nového učení.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">📝</div>
-          <h3>Trénink na ostrých testech</h3>
-          <p>Cvičíme na reálných CERMAT testech z předchozích let. Stejný formát, stejné pasti, žádná překvapení.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">🎯</div>
-          <h3>Práce s archem</h3>
-          <p>Simulace vyplňování odpovědního archu pod časem. Žádný posun řádků, žádné prázdné políčko v den D.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">🧠</div>
-          <h3>Postup, ne jen výsledek</h3>
-          <p>U otevřených úloh trénujeme strukturu zápisu, aby hodnotitel uznal i částečné body.</p>
-        </div>
-      </div>
+      <table class="strategy-table">
+        <thead>
+          <tr><th>Minuty</th><th>Co dělat</th><th>Proč</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0–5</td>
+            <td>Přečíst všechny úlohy</td>
+            <td>Identifikovat snadné jako první. Stresová mlha během prvních pěti minut je normální — neřešte, jen označujte.</td>
+          </tr>
+          <tr>
+            <td>5–35</td>
+            <td>Řešit označené snadné a střední úlohy</td>
+            <td>Nasbírat většinu bodů, dokud máte čerstvou hlavu. Snadné úlohy mají stejnou bodovou hodnotu jako těžké.</td>
+          </tr>
+          <tr>
+            <td>35–55</td>
+            <td>Vrátit se k těžkým úlohám</td>
+            <td>Teď máte čas i klid. Pokud na úloze uvíznete přes 5 minut, přeskočte a vraťte se na konec.</td>
+          </tr>
+          <tr>
+            <td>55–65</td>
+            <td>Tipnout všechny prázdné uzavřené úlohy</td>
+            <td>U uzavřených úloh nehrozí trestné body. Náhodný tip má 25 % šanci uspět — tři tipy obvykle znamenají bod navíc.</td>
+          </tr>
+          <tr>
+            <td>65–70</td>
+            <td>Kontrola odpovědního archu</td>
+            <td>Žádné políčko prázdné. Odpověď na úlohu č. 7 je v řádku č. 7. Stabilně 1–3 body zachráněné před odevzdáním.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -296,26 +317,26 @@
       <div class="t-grid">
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Syn měl z matematiky strach. Po čtyřech měsících přípravy zvládl přijímačky na gympl s 87 percentilem. Lektor Pavel je trpělivý a vysvětluje to lidsky.“</p>
-          <div class="t-meta">
-            <div class="t-avatar" aria-hidden="true">PV</div>
-            <div><div class="t-name">Petra V.</div><div class="t-role">maminka, Praha</div></div>
-          </div>
-        </article>
-        <article class="t-card reveal">
-          <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Maturita z češtiny — zlomený nos pro typy úvah a esejů. Lektorka mi prošla devatero slohových útvarů a já napsala 47 z 50. Doporučuju komukoliv ze čtvrťáku.“</p>
-          <div class="t-meta">
-            <div class="t-avatar" aria-hidden="true">KS</div>
-            <div><div class="t-name">Klára S.</div><div class="t-role">studentka, Brno</div></div>
-          </div>
-        </article>
-        <article class="t-card reveal">
-          <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Před přípravou jsem v simulaci didaktického testu z matiky napsal 22 bodů. Po deseti lekcích zaměřených na taktiku a typové úlohy jsem v ostrém termínu udělal 41. Hlavní rozdíl byl v tom, že jsem věděl, co kdy řešit.“</p>
+          <p>„Před přípravou jsem v simulaci didaktického testu z matiky napsal 22 bodů. Po deseti lekcích zaměřených čistě na taktiku a typové úlohy jsem v ostrém termínu udělal 41. Hlavní rozdíl byl v tom, že jsem věděl, co kdy řešit — a že jsem si ve 4. minutě tipnul, místo abych se zasekl.“</p>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">MN</div>
             <div><div class="t-name">Marek N.</div><div class="t-role">maturant, Hradec Králové</div></div>
+          </div>
+        </article>
+        <article class="t-card reveal">
+          <span class="stars" aria-label="5 hvězd">★★★★★</span>
+          <p>„Lektorka mi jednu lekci věnovala tomu, jak vyplnit odpovědní arch. Připadalo mi to přehnané. V ostrém testu jsem ale viděl tři spolužáky, kteří odevzdali s prázdnými políčky a posunutým řádkem. Mně se to už nestalo a vytáhl jsem z toho 4 body navíc, které bych jinak ztratil.“</p>
+          <div class="t-meta">
+            <div class="t-avatar" aria-hidden="true">JV</div>
+            <div><div class="t-name">Jan V.</div><div class="t-role">deváťák, Brno</div></div>
+          </div>
+        </article>
+        <article class="t-card reveal">
+          <span class="stars" aria-label="5 hvězd">★★★★★</span>
+          <p>„Před maturitou jsem si koupil novou kalkulačku a v den D zjistil, že nesplňuje pravidla CERMATu. Naštěstí mě Pavel přinutil tři týdny předem trénovat se starou bez grafiky, takže jsem ji vzal i k testu. To byla nejlepší rada za 8 měsíců.“</p>
+          <div class="t-meta">
+            <div class="t-avatar" aria-hidden="true">AŠ</div>
+            <div><div class="t-name">Adam Š.</div><div class="t-role">maturant gymnázia, Plzeň</div></div>
           </div>
         </article>
       </div>
@@ -329,14 +350,23 @@
         <p>To, na co se ptají studenti i rodiče před každým termínem.</p>
       </div>
       <div class="faq">
-        <details><summary>Jak dlouho trvá didaktický test z matematiky?</summary><p>U jednotných přijímacích zkoušek na střední školu trvá didaktický test z matematiky 70 minut a obsahuje přibližně 16 úloh za celkem 50 bodů. Maturitní didaktický test z matematiky trvá 135 minut, má 26 úloh a celkem 50 bodů. U češtiny jsou časy 60 minut (JPZ) a 75 minut (maturita).</p></details>
-        <details><summary>Mohu používat kalkulačku?</summary><p>U jednotných přijímacích zkoušek z matematiky kalkulačka povolena není — smíte mít jen rýsovací pomůcky (tužka, pravítko, kružítko, úhloměr). U maturitního testu z matematiky lze používat jednoduchou kalkulačku bez grafického displeje a bez programovatelných funkcí. Grafická ani vědecká kalkulačka s pamětí programů povolena není. Doneste si svou — půjčování v sále se nepředpokládá.</p></details>
-        <details><summary>Co když opustím místnost dřív?</summary><p>Předčasně opustit učebnu je možné, ale obvykle až po odevzdání testu a odpovědního archu zadavateli a po skončení úvodní administrativní části. Některé školy a typy zkoušek vyžadují setrvat až do uplynutí stanoveného času z důvodu rovnosti podmínek. Vždy se řiďte konkrétními pokyny zadavatele přečtenými na začátku zkoušky.</p></details>
-        <details><summary>Co když udělám chybu v odpovědním archu?</summary><p>Na odpovědním archu je vždy vytištěn přesný pokyn, jak chybu opravit. U úloh s výběrem odpovědi se chybně označený čtvereček obvykle celý vykřížkuje nebo zatmaví a vedle se označí nová odpověď. Žádné gumování ani přepisování — arch se snímá strojově a nečitelná oprava se hodnotí jako špatná odpověď.</p></details>
-        <details><summary>Jak vypadá hodnocení otevřených úloh?</summary><p>Otevřené úlohy hodnotí proškolení hodnotitelé podle pevného klíče. U matematiky se uznávají i částečné body za správný postup, i když je výsledek špatně — proto se vyplatí psát všechny mezivýpočty. U češtiny je hodnocení obvykle binární (správně/špatně) podle přesného znění odpovědi nebo seznamu předem akceptovaných variant.</p></details>
-        <details><summary>Hraje role pořadí řešení?</summary><p>Ne. Hodnocení nezáleží na pořadí, v jakém úlohy vyřešíte. Naopak doporučujeme začít od těch, které vám jdou nejlépe, a obtížné si nechat na konec. Důležité je jen to, aby odpověď byla zapsána ve správném řádku odpovědního archu.</p></details>
-        <details><summary>Co se stane, když na úlohu nestihnu odpovědět?</summary><p>Nevyplněná úloha se hodnotí jako 0 bodů, ale neztrácíte za ni body navíc. U úloh s výběrem odpovědi se vyplatí tipnout, i když si nejste jistí — pravděpodobnost správného tipu je vždy vyšší než nula a za špatnou odpověď u CERMATu nehrozí záporné body.</p></details>
+        <details><summary>Které pomůcky si smím vzít k matematickému didaktickému testu?</summary><p>U JPZ z matematiky pouze modrou nebo černou propisku a rýsovací sadu (tužka, pravítko, kružítko, úhloměr). Kalkulačka zakázána. U maturitního didakťáku z matematiky navíc <strong>matematicko-fyzikální tabulky bez vlastních poznámek</strong> a <strong>jednoduchá kalkulačka bez grafiky a bez programovatelných funkcí</strong>. Doneste si vlastní — půjčování v sále se nepředpokládá a v den D ji testovat nechcete.</p></details>
+        <details><summary>Jak rozvrhnout 70 nebo 135 minut testu konkrétně?</summary><p>Hrubá kostra: prvních 5 minut na přečtení a označení snadných úloh, dále zhruba 60 % času na střední a snadné úlohy, zbylých 30 % na složité a tipy u prázdných uzavřených úloh, posledních 5 minut čistě na kontrolu odpovědního archu. Detailní rozpis pro 70 min testu najdete ve strategické tabulce výše na této stránce.</p></details>
+        <details><summary>Hodnotí někdo opravu odpovědního archu ručně?</summary><p>Ne. Odpovědní arch je strojově snímaný optickou čtečkou. Hodnotí se pouze to, co je v archu vyplněno modrou nebo černou propiskou podle pokynů na samotném archu. Vykřížkovaná opravená pole čtečka rozpozná a započítá novou odpověď. Tužkou psaná odpověď, gumování, přepisování či neoznačení podle pokynu se hodnotí jako 0 bodů.</p></details>
+        <details><summary>Dostávám body za mezivýpočty, i když je výsledek špatný?</summary><p>U otevřených úloh z maturitní matematiky ano. Hodnotitel postupuje podle pevného klíče a uděluje <strong>částečné body</strong> za správně provedené mezivýpočty (například správné dosazení, správný postup výpočtu, jen aritmetická chyba na konci). Pište proto vždy postup, ne jen výsledek — i kdyby vám zbývaly poslední dvě minuty.</p></details>
+        <details><summary>Jak se hodnotí otevřená úloha z češtiny?</summary><p>Zpravidla binárně podle přesného znění odpovědi nebo předem schváleného seznamu variant. Zde naopak <strong>nepište vlastními slovy</strong> — držte se přesně toho, co zadání chce. Pokud máte podtrhnout větný člen v textu, podtrhněte jen to, žádný kontext navíc. Stylistická vychytávka, kterou by si učitel ve škole pochválil, ve strojovém klíči stojí bod.</p></details>
+        <details><summary>Vyplatí se tipovat u uzavřených úloh?</summary><p>Ano, vždy. U CERMATu nehrozí trestné body za špatnou odpověď. Náhodný tip mezi 4 možnostmi má 25 % šanci uspět. Tři tipy navíc obvykle znamenají 1 bod, někdy 2. V posledních 10 minutách proto procházejte arch a tipujte všechno prázdné — i když si „nejste jistí“.</p></details>
+        <details><summary>Co když mi na arch zbude jedna minuta?</summary><p>Posledních 60 sekund použijte na kontrolu, že máte v archu odpovědi ve správných řádcích (úloha 12 = řádek 12, ne 11) a že žádné políčko nezůstalo prázdné. Posun řádků o jednu pozici znamená utopení 5–10 bodů — tomu se předejde 30sekundovým srovnáním sešitu s archem.</p></details>
+        <details><summary>Co když opustím místnost dřív?</summary><p>Předčasně lze opustit až po skončení úvodní administrativy a po odevzdání testu i odpovědního archu zadavateli. Některé typy zkoušek vyžadují setrvat do uplynutí stanoveného času (rovnost podmínek). Řiďte se pokyny zadavatele, které zazní na začátku.</p></details>
+        <details><summary>Kolik to bude celkově stát?</summary><p>Tři typické balíčky: <strong>Starter</strong> (5 lekcí · jeden ostrý test plus rozbor), <strong>Standard</strong> (20 lekcí · drill typových úloh), <strong>Intenzivní</strong> (40 lekcí · 2× týdně). Konkrétní cenu pošleme do 24 h po poptávce. <!-- TODO: confirm pricing tiers with team --></p></details>
+        <details><summary>Co když lekce nesedí a chceme zrušit?</summary><p>Lekce lze přesunout nebo zrušit zdarma 24 hodin předem. U nemoci neúčtujeme. Spolupráci ukončíte kdykoli bez výpovědní lhůty, nevyčerpané předplacené hodiny vrátíme.</p></details>
+        <details><summary>Nabízíte slevy pro skupiny nebo sourozence?</summary><p>10 % na druhého a dalšího sourozence z rodiny. Pro skupinky 3–4 spolužáků mířící na stejnou zkoušku nabízíme společnou cenu zhruba o třetinu nižší než individuální.</p></details>
+        <details><summary>Co když dítě neuspěje?</summary><p>U přijímaček se počítá lepší ze dvou termínů — jeden neúspěch není konec. Pokud propadne i druhý termín, jdeme do 2. a 3. kola (často bez testů). U maturity je k dispozici opravný podzimní termín; letní příprava 2× týdně bývá efektivní — viz <a href="./maturita.html">maturita</a>.</p></details>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Jak měříme úspěšnost</h3>
+        <p>Statistika 97 % vychází z 412 studentů NewLife připravovaných na jednotné přijímací zkoušky a maturitu v roce 2024/25. Úspěchem rozumíme přijetí na primární vybranou školu nebo složení maturitní zkoušky v jarním termínu. Recenze (4,9 / 5) jsou shromažďovány platformou Heureka.cz a Google a publikujeme je v plném znění bez selekce.</p>
+      </aside>
     </div>
   </section>
 

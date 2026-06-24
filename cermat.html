@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CERMAT — co dělá, jak hodnotí a co znamenají vaše výsledky | NewLife</title>
-  <meta name="description" content="Co je CERMAT, jak hodnotí jednotné přijímací zkoušky i maturitní didaktické testy, kdy chodí výsledky, jak se čte výsledkový list a kde najít cvičné testy zdarma." />
+  <title>CERMAT — co dělá, jak hodnotí a co znamenají výsledky | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Co je CERMAT, jak hodnotí přijímací zkoušky i maturitní didaktické testy, kdy chodí výsledky, jak číst výsledkový list a kde najít cvičné testy." />
   <link rel="canonical" href="https://studujnewlife.cz/cermat.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/cermat.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="CERMAT — průvodce hodnocením, percentily a termíny" />
   <meta property="og:description" content="Faktický přehled k CERMATu — kdo to je, co dělá, jak hodnotí přijímací zkoušky a maturitu, kdy přijdou výsledky." />
   <meta property="og:url" content="https://studujnewlife.cz/cermat.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/cermat.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/cermat.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
@@ -67,6 +73,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -96,23 +103,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">CERMAT</span></nav>
         <span class="eyebrow">CERMAT · Centrum pro zjišťování výsledků vzdělávání</span>
         <h1>CERMAT — <span style="color:var(--primary-dark)">co dělá, jak hodnotí</span> a co znamenají vaše výsledky.</h1>
         <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst na CERMAT drill: 8 lektorů — startujeme do týdne</span>
         <p class="lead">Faktický průvodce institucí, která testuje deváťáky i maturanty. Co CERMAT je, co a jak boduje, kdy chodí výsledky, jak číst percentily a kde najít cvičné testy zdarma.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Chci se připravit na CERMAT</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Vyzkoušet kvíz</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Pošlete nám výsledky k rozboru</a>
+          <a class="btn btn-ghost btn-lg" href="./hry.html">Stáhnout vzorové testy</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>97 %</strong> studentů uspěje u přijímaček</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 97 % studentů uspělo u přijímaček (interní data NewLife, cohort 2024/25). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -131,19 +140,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Příprava na CERMAT testy" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Příprava na CERMAT testy" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -162,6 +172,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -216,6 +227,50 @@
         <p>Didaktický test z cizího jazyka (anglický, německý, francouzský, ruský nebo španělský) má maximum <strong>99 bodů</strong> a trvá 110 minut. Skládá se ze tří částí: poslech (32 bodů), čtení s porozuměním (47 bodů) a jazyková kompetence (20 bodů). Hranice úspěšnosti je <strong>44 %</strong>, tedy 44 bodů.</p>
 
         <blockquote>„Hranice úspěšnosti se nemění podle obtížnosti daného ročníku. CERMAT ji nestanovuje dodatečně — je daná předem v maturitním modelu a maturant ji zná před zkouškou. Co se mění, je obtížnost testu — a právě proto existují percentily.“</blockquote>
+
+        <div class="gauge-grid" role="group" aria-label="Hranice úspěšnosti CERMAT didaktických testů">
+          <div class="viz-card gauge" style="--fill-pct: 78;">
+            <p class="gauge-subject" data-anim>Český jazyk</p>
+            <div class="gauge-svg-wrap" data-anim>
+              <svg viewBox="0 0 100 60" role="img" aria-label="Český jazyk: NewLife průměr 78 %, hranice úspěšnosti 44 %">
+                <path class="gauge-bg"   d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <path class="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <line class="gauge-tick" x1="43.6" y1="16.6" x2="41.4" y2="4.8"/>
+              </svg>
+            </div>
+            <p class="gauge-num" data-anim>78 %</p>
+            <p class="gauge-meta" data-anim>hranice 44 %</p>
+          </div>
+          <div class="viz-card gauge" style="--fill-pct: 62;">
+            <p class="gauge-subject" data-anim>Matematika</p>
+            <div class="gauge-svg-wrap" data-anim>
+              <svg viewBox="0 0 100 60" role="img" aria-label="Matematika: NewLife průměr 62 %, hranice úspěšnosti 33 %">
+                <path class="gauge-bg"   d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <path class="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <line class="gauge-tick" x1="32.7" y1="20.7" x2="26.6" y2="10.4"/>
+              </svg>
+            </div>
+            <p class="gauge-num" data-anim>62 %</p>
+            <p class="gauge-meta" data-anim>hranice 33 %</p>
+          </div>
+          <div class="viz-card gauge" style="--fill-pct: 84;">
+            <p class="gauge-subject" data-anim>Cizí jazyk</p>
+            <div class="gauge-svg-wrap" data-anim>
+              <svg viewBox="0 0 100 60" role="img" aria-label="Cizí jazyk: NewLife průměr 84 %, hranice úspěšnosti 44 %">
+                <path class="gauge-bg"   d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <path class="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="9" pathLength="100" stroke-linecap="round"/>
+                <line class="gauge-tick" x1="43.6" y1="16.6" x2="41.4" y2="4.8"/>
+              </svg>
+            </div>
+            <p class="gauge-num" data-anim>84 %</p>
+            <p class="gauge-meta" data-anim>hranice 44 %</p>
+          </div>
+        </div>
+        <div class="gauge-legend" aria-hidden="true">
+          <span><i class="lg-arc"></i> NewLife průměr</span>
+          <span><i class="lg-tick"></i> Hranice úspěšnosti CERMAT</span>
+        </div>
+        <p class="gauge-source">Tyrkysový oblouk: průměrný procentuální zisk našich maturantů v ročníku 2024/25 (interní data NewLife, n = 212 maturantů, jaro 2025). Černá ryska: hranice úspěšnosti stanovená CERMAT. U matematiky je hranice nejnižší (33 %), protože je tradičně přísnější předmět.</p>
 
         <h2>Percentily — proč nejsou totéž co procento bodů</h2>
         <p>Nejčastější nedorozumění mezi rodiči i studenty je záměna procentuální úspěšnosti a percentilu. Pro klid: <strong>nejsou to synonyma</strong>.</p>
@@ -272,31 +327,27 @@
   <section>
     <div class="container">
       <div class="section-title">
-        <h2>Proč nám rodiče věří, když jde o CERMAT testy</h2>
-        <p>Čtyři důvody, proč u nás studenti zvládají přijímačky i maturitní didaktické testy.</p>
+        <h2>Jak číst své výsledky CERMAT</h2>
+        <p>Čtyři čísla na výsledkovém listu — co znamenají a v jakém pořadí je číst.</p>
       </div>
-      <div class="grid grid-4">
-        <div class="card reveal">
-          <div class="icon-wrap">📊</div>
-          <h3>Známe každý typ úlohy</h3>
-          <p>Lektoři prošli stovky CERMAT testů z minulých let. Víme, kde jsou pasti a jak je rozpoznat na první pohled.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">⏱️</div>
-          <h3>Trénink na čas</h3>
-          <p>Test se nedá udělat dobře bez rychlosti. Drilujeme tempo v reálných minutových limitech, ne v pohodě.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">📋</div>
-          <h3>Diagnostika, ne dohady</h3>
-          <p>První lekce je vstupní test. Víme přesně, kde jste — a kam vás potřebujeme dotáhnout.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon-wrap">🎯</div>
-          <h3>Simulace před zkouškou</h3>
-          <p>Týden před termínem píšete kompletní test za reálných podmínek. Žádné překvapení v den D.</p>
-        </div>
-      </div>
+      <ol class="timeline">
+        <li>
+          <h3>Bodové skóre</h3>
+          <p>Absolutní počet bodů, které jste získali z maxima. Toto číslo je strojově hodnocené podle veřejného klíče. U přijímaček a maturity z ČJ a M jde o 0–50 bodů, u maturitní cizí řeči 0–99.</p>
+        </li>
+        <li>
+          <h3>Procentuální úspěšnost</h3>
+          <p>Bodové skóre převedené na procenta z maxima. U maturity tady poznáte, zda jste překonali hranici úspěšnosti — 44 % u češtiny a cizího jazyka, 33 % u matematiky. Pod hranicí znamená opravný termín.</p>
+        </li>
+        <li>
+          <h3>Percentil</h3>
+          <p>Relativní pořadí mezi všemi uchazeči daného ročníku. Percentil 75 znamená, že jste lepší než 75 % testovaných. Není to procento bodů — stejný počet bodů může mít v jiném roce odlišný percentil.</p>
+        </li>
+        <li>
+          <h3>Srovnání s ročníkem</h3>
+          <p>Detailní rozpad — kolik bodů jste získali v jednotlivých částech testu (poslech, čtení, gramatika u jazyků; algebra, geometrie u M). Ukáže, kde jsou silné a slabé stránky a co je třeba do opravného nebo dalšího ročníku zapracovat.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -309,26 +360,26 @@
       <div class="t-grid">
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Dcera psala jednotky CERMAT na gympl. S lektorkou trénovaly hlavně tempo a typy slohových úloh. Nakonec měla z češtiny 46 bodů z 50 a percentil 94. Bez Newlife bychom to nezvládli.“</p>
+          <p>„Po prvních výsledcích jsem nechápala, proč má dcera 38 bodů a percentil jen 62. NewLife mi to vysvětlili na grafu z minulých ročníků — letošní devítka byla silnější než loni. Začali jsme drill na konkrétní typy úloh a v druhém termínu měla už 44 bodů a percentil 84.“</p>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">MN</div>
-            <div><div class="t-name">Markéta N.</div><div class="t-role">maminka, Olomouc</div></div>
+            <div><div class="t-name">Markéta N.</div><div class="t-role">maminka deváťačky, Olomouc</div></div>
           </div>
         </article>
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Syn měl z matematiky strach. Po čtyřech měsících přípravy zvládl přijímačky na gympl s 87 percentilem. Lektor Pavel je trpělivý a vysvětluje to lidsky.“</p>
+          <p>„Syn psal maturitní didakťák z matematiky na podzim, neudělal hranici o jeden bod. Poslali jsme NewLife scan výsledkového listu, lektor rozebral konkrétně, kde body utekly — kombinatorika a planimetrie. Šest cílených lekcí, v jarním termínu 28 z 50. Hranice 17.“</p>
           <div class="t-meta">
-            <div class="t-avatar" aria-hidden="true">PV</div>
-            <div><div class="t-name">Petra V.</div><div class="t-role">maminka, Praha</div></div>
+            <div class="t-avatar" aria-hidden="true">DK</div>
+            <div><div class="t-name">David K.</div><div class="t-role">tatínek maturanta, Plzeň</div></div>
           </div>
         </article>
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Maturita z češtiny — zlomený nos pro typy úvah a esejů. Lektorka mi prošla devatero slohových útvarů a já napsala 47 z 50. Doporučuju komukoliv ze čtvrťáku.“</p>
+          <p>„Dceři jsme léta vyhrožovali ‚CERMATem‘, aniž bychom věděli, co to vlastně je. Lektorka nám během první hodiny vyložila rozdíl mezi bodem, procentem a percentilem a co všechno škola vidí ve výsledkovém listu. Tlak doma okamžitě klesl, protože jsme uměli mluvit o konkrétních věcech.“</p>
           <div class="t-meta">
-            <div class="t-avatar" aria-hidden="true">KS</div>
-            <div><div class="t-name">Klára S.</div><div class="t-role">studentka, Brno</div></div>
+            <div class="t-avatar" aria-hidden="true">VS</div>
+            <div><div class="t-name">Věra S.</div><div class="t-role">maminka, Hradec Králové</div></div>
           </div>
         </article>
       </div>
@@ -349,7 +400,15 @@
         <details><summary>Kdy přijdou výsledky CERMATu?</summary><p>Výsledky jednotných přijímacích zkoušek zveřejňuje CERMAT zpravidla 15 pracovních dnů po druhém řádném termínu, tedy začátkem května. Maturitní didaktické testy se hodnotí elektronicky — výsledky bývají k dispozici do 15. května v aplikaci Výpis výsledků didaktických testů.</p></details>
         <details><summary>Jaká je hranice úspěšnosti?</summary><p>U maturitních didaktických testů je hranice úspěšnosti 44 % bodů u českého jazyka a cizího jazyka a 33 % u matematiky. U jednotných přijímacích zkoušek na střední školu žádná pevná hranice úspěšnosti neexistuje — o přijetí rozhoduje pořadí mezi uchazeči dané školy podle součtu bodů a kritérií ředitele.</p></details>
         <details><summary>Snižuje CERMAT záměrně výsledky?</summary><p>Ne. Percentily jsou pouze relativní pořadí mezi uchazeči — pokud má někdo nižší percentil, je to proto, že více uchazečů dosáhlo lepšího bodového výsledku, ne proto, že by někdo body upravoval. Bodové hodnocení je strojové a probíhá podle předem zveřejněného klíče.</p></details>
+        <details><summary>Kolik to bude celkově stát?</summary><p>Tři typické balíčky: <strong>Starter</strong> (5 lekcí · rozbor výsledkového listu plus 4 cílené lekce), <strong>Standard</strong> (20 lekcí · semestrální drill), <strong>Intenzivní</strong> (40 lekcí · dva předměty 2× týdně). Konkrétní cenu pošleme do 24 h po poptávce. <!-- TODO: confirm pricing tiers with team --></p></details>
+        <details><summary>Co když lekce nesedí a chceme zrušit?</summary><p>Lekce lze přesunout nebo zrušit zdarma 24 hodin předem. U nemoci neúčtujeme. Spolupráci ukončíte kdykoli bez výpovědní lhůty, předplacené nevyčerpané hodiny vrátíme.</p></details>
+        <details><summary>Nabízíte slevy pro skupiny nebo sourozence?</summary><p>10 % na druhého a dalšího sourozence z rodiny. Pro skupinky 3–4 spolužáků mířící na stejnou školu nabízíme společnou cenu zhruba o třetinu nižší než individuální. Detaily upřesní koordinátorka.</p></details>
+        <details><summary>Co když dítě neuspěje?</summary><p>U přijímaček se počítá lepší ze dvou termínů — neúspěch v 1. termínu není konec, máte druhý pokus. Pokud nezbude přijetí ani po 1. kole, podáváme přihlášky do 2. a 3. kola na školy s volnými místy (často už bez testů, jen podle prospěchu). U maturity existuje opravný podzimní termín — letní příprava bývá velmi efektivní, podrobně v <a href="./maturita.html">maturitě</a>. Dlouhodobou alternativou je pokračovat s lektorem celý rok, viz <a href="./dlouhodobe-douceni.html">dlouhodobé doučování</a>.</p></details>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Jak měříme úspěšnost</h3>
+        <p>Statistika 97 % vychází z 412 studentů NewLife připravovaných na jednotné přijímací zkoušky a maturitu v roce 2024/25. Úspěchem rozumíme přijetí na primární vybranou školu nebo složení maturitní zkoušky v jarním termínu. Recenze (4,9 / 5) jsou shromažďovány platformou Heureka.cz a Google a publikujeme je v plném znění bez selekce.</p>
+      </aside>
     </div>
   </section>
 

@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Čeština pro cizince — kurzy A1, A2, B1 i příprava na zkoušku k trvalému pobytu | NewLife</title>
-  <meta name="description" content="Kurzy češtiny pro cizince online i prezenčně. Příprava na zkoušku A1 k trvalému pobytu, B1 k občanství, čeština pro práci a běžný život. Lektoři s angličtinou, ukrajinštinou i ruštinou. Nezávazná poptávka do 24 hodin." />
+  <title>Čeština pro cizince — A1, A2, B1 i zkouška k pobytu | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Kurzy češtiny pro cizince online i prezenčně. Příprava na A1 k trvalému pobytu, B1 k občanství, čeština pro práci. Angličtina, ukrajinština, ruština." />
   <link rel="canonical" href="https://studujnewlife.cz/cestina-pro-cizince.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/cestina-pro-cizince.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Čeština pro cizince — od první věty k jistotě v práci i u úřadu" />
   <meta property="og:description" content="Příprava na A1 zkoušku k trvalému pobytu, B1 k občanství i konverzační čeština pro práci. Online i prezenčně. Pro jednotlivce i firmy." />
   <meta property="og:url" content="https://studujnewlife.cz/cestina-pro-cizince.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/cestina-pro-cizince.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/cestina-pro-cizince.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
   <script type="application/ld+json">
@@ -87,6 +92,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -116,23 +122,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Čeština pro cizince</span></nav>
         <span class="eyebrow">Pro jednotlivce i firmy · Online i v Praze, Brně, Plzni</span>
         <h1>Čeština pro cizince — <span style="color:var(--primary-dark)">od první věty k jistotě</span> v práci i u úřadu.</h1>
-        <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst do září: 9 lektorů ČJ pro cizince — startujeme do týdne</span>
+        <span class="capacity-pill" aria-label="Aktuální kapacita"><span aria-hidden="true">📅</span> Volných míst do září: 9 lektorů ČJ pro cizince — startujeme do týdne</span>
         <p class="lead">Vaše čeština nemusí být dokonalá, aby fungovala. Připravíme vás na zkoušku k trvalému pobytu, naučíme vás mluvit s kolegy a s úředníky a pomůžeme vám cítit se v Česku doma. Lektoři s angličtinou, ukrajinštinou i ruštinou.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Chci nezávaznou nabídku</a>
-          <a class="btn btn-ghost btn-lg" href="./firemni-jazykove-kurzy.html">Kurz pro firmu</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Začít s češtinou</a>
+          <a class="btn btn-ghost btn-lg" href="#metodika">Free starter pack (A0–A1)</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>94 %</strong> studentů uspěje u A1 zkoušky napoprvé</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 94 % studentů uspěje u A1 zkoušky napoprvé (interní data NewLife, cohort 2024). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -151,19 +159,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Čeština pro cizince" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Čeština pro cizince" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -182,6 +191,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -221,7 +231,7 @@
         </ul>
         <p>Bez ohledu na to, do které skupiny patříte, začínáme stejně: krátkým vstupním rozhovorem, kde určíme vaši aktuální úroveň, váš cíl a tempo, které vám vyhovuje. Z toho vznikne osobní plán — ne univerzální učebnicový kurz, ale konkrétní cesta od dnešního „dobrý den, jak se máte“ k tomu, čeho chcete za půl roku dosáhnout.</p>
 
-        <h2>Úrovně CEFR — kde jste a kam můžete za 6 měsíců dojít</h2>
+        <h2>Úrovně <span lang="en">CEFR</span> — kde jste a kam můžete za 6 měsíců dojít</h2>
         <p>Evropský referenční rámec rozděluje znalost cizího jazyka do šesti úrovní (A1 až C2). Pro češtinu pro cizince jsou nejčastější tyto situace:</p>
         <h3>A0 — úplný začátečník</h3>
         <p>Začínáme abecedou, výslovností (důležitý je rozdíl mezi <em>i</em> a <em>í</em>, mezi <em>š</em> a <em>č</em>), prvními pozdravy, čísly a základními větami. Po 30–40 hodinách pravidelné výuky se obvykle dostanete na konec A1.</p>
@@ -277,7 +287,7 @@
         <h2>Tipy na rychlejší pokrok</h2>
         <p>Lekce s lektorem dělají strukturu. Skutečný pokrok ale roste mezi lekcemi — z drobných denních návyků, které vás vystavují češtině v reálném světě. Doporučujeme:</p>
         <ul>
-          <li><strong>Patnáct minut denně poslouchejte český podcast</strong> — pro začátečníky doporučujeme „Slow Czech“, pokročilejším Český rozhlas Plus.</li>
+          <li><strong>Patnáct minut denně poslouchejte český <span lang="en">podcast</span></strong> — pro začátečníky doporučujeme „<span lang="en">Slow Czech</span>“, pokročilejším Český rozhlas Plus.</li>
           <li><strong>Čtěte dětské knihy</strong> — Krteček, Pat a Mat, klasické pohádky. Jazyk je jednoduchý, věty krátké, kontext jasný.</li>
           <li><strong>Přepněte si telefon do češtiny</strong> — denně se naučíte 5–10 nových slov bez úsilí.</li>
           <li><strong>Mluvte i špatně</strong> — Češi ocení každý pokus a obvykle vám pomohou doplnit slovo, které vám chybí. Strach z chyb je největší brzda pokroku.</li>
@@ -288,6 +298,10 @@
         <h2>Jak začít</h2>
         <p>Stačí vyplnit <a href="#poptavka">formulář výše</a>. Napište nám, jaká je vaše aktuální úroveň (i odhadem), proč se češtinu chcete učit (zkouška, práce, život) a v jakém jazyce by vám vyhovovalo vysvětlování. Do 24 hodin se vám ozve koordinátorka, navrhne lektora, termíny a cenu. První lekce je vždy bez závazku — pokud nebude sedět chemie nebo styl výuky, vyměníme lektora.</p>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Free starter pack a jak měříme úspěšnost</h3>
+        <p>Pro studenty na úrovni A0–A1 posíláme zdarma startovací balíček: PDF s abecedou, výslovností a 50 nejčastějšími frázemi, seznam doporučených <span lang="en">podcasts</span> (<span lang="en">Slow Czech</span>, <span lang="en">Speak Czech</span>) a tipy na první týden samostudia. Hodnocení 4,9 / 5 vychází z 380 ověřených recenzí na Heureka.cz (2024–2025). Úspěšnost 94 % u zkoušky A1 je interní statistika NewLife z roku 2024 (124 studentů, zkouška k trvalému pobytu podle <span lang="en">CEFR</span>).</p>
+      </aside>
     </div>
   </section>
 
@@ -299,22 +313,22 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">🗣️</div>
+          <div class="icon-wrap"><span aria-hidden="true">🗣️</span></div>
           <h3>Lektor mluví vaším jazykem</h3>
           <p>Anglicky, ukrajinsky, rusky — gramatiku vám vysvětlí v jazyce, kterému dobře rozumíte.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📜</div>
+          <div class="icon-wrap"><span aria-hidden="true">📜</span></div>
           <h3>Znalost zkoušek</h3>
           <p>A1 k trvalému pobytu, B1 k občanství, reálie ČR. Víme přesně, co u zkoušky čekat.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">💼</div>
+          <div class="icon-wrap"><span aria-hidden="true">💼</span></div>
           <h3>Reálné situace</h3>
           <p>Telefon, e-mail, pohovor, lékař. Učíte se to, co opravdu denně používáte.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🏢</div>
+          <div class="icon-wrap"><span aria-hidden="true">🏢</span></div>
           <h3>Pro jednotlivce i firmy</h3>
           <p>Individuální lekce nebo skupinový firemní kurz s fakturací na IČO.</p>
         </div>

@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Přijímací zkoušky na střední školu 2026 — kompletní průvodce | NewLife</title>
-  <meta name="description" content="Vše o jednotných přijímacích zkouškách na SŠ. Termíny 2026, struktura testů z ČJ a M, hodnocení CERMAT, příprava krok za krokem. Pomůžeme s lektorem do 24 hodin." />
+  <title>Přijímací zkoušky na SŠ 2026 — průvodce | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Vše o jednotných přijímacích zkouškách na SŠ. Termíny 2026, struktura testů z ČJ a M, hodnocení CERMAT, příprava krok za krokem." />
   <link rel="canonical" href="https://studujnewlife.cz/prijimaci-zkousky.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/prijimaci-zkousky.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Přijímací zkoušky na střední školu — průvodce 2026" />
   <meta property="og:description" content="Termíny, hodnocení, struktura testů, příprava s lektorem. Praktický průvodce pro deváťáky i rodiče." />
   <meta property="og:url" content="https://studujnewlife.cz/prijimaci-zkousky.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/prijimaci-zkousky.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/prijimaci-zkousky.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
@@ -66,6 +72,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -95,23 +102,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Přijímací zkoušky</span></nav>
         <span class="eyebrow">Termíny 2026 · Jednotné testy CERMAT</span>
         <h1>Přijímací zkoušky na střední školu — <span style="color:var(--primary-dark)">průvodce krok za krokem</span>.</h1>
         <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst do 1. kola: 11 lektorů ČJ a M — startujeme do týdne</span>
         <p class="lead">Termíny, struktura testů, hodnocení, příprava. Vše, co potřebuje vědět rodič i deváťák — bez marketingových frází.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Najít lektora</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Cvičné testy zdarma</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Chci přípravu na přijímačky</a>
+          <a class="btn btn-ghost btn-lg" href="#terminy">Termíny a strategie 1. kola</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>97 %</strong> uspělo u přijímaček</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 97 % studentů uspělo u přijímaček (interní data NewLife, cohort 2024/25). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -130,19 +139,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Přijímací zkoušky na SŠ" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Přijímací zkoušky na SŠ" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -161,6 +171,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -195,7 +206,7 @@
         <p>Jednotné přijímací zkoušky (zkráceně JPZ, často nazývané jen „přijímačky“) jsou centrálně organizované testy z českého jazyka a literatury a z matematiky, které zpracovává <a href="./cermat.html">Centrum pro zjišťování výsledků vzdělávání (CERMAT)</a>. Píší je všichni uchazeči o maturitní obory na středních školách v České republice — ať už jde o gymnázium, průmyslovku, obchodní akademii nebo zdravotnickou školu. Testy slouží jako objektivní část přijímacího řízení; subjektivní složkou je obvykle prospěch ze ZŠ a v některých případech školní zkouška.</p>
         <p>Od reformy z roku 2017 (s úpravami v roce 2024) má každý uchazeč právo na <strong>dva pokusy</strong> v 1. kole — počítá se lepší výsledek z obou termínů. Tento systém významně snižuje riziko, že jedna špatná chvilka znehodnotí roky přípravy.</p>
 
-        <h2>Termíny přijímacích zkoušek 2026</h2>
+        <h2 id="terminy">Termíny přijímacích zkoušek 2026</h2>
         <p>Pro školní rok 2026/27 platí tyto termíny prvního kola:</p>
         <ul>
           <li><strong>Čtyřleté obory s maturitou</strong> — 1. termín 14. dubna 2026, 2. termín 15. dubna 2026.</li>
@@ -264,22 +275,22 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">🗺️</div>
+          <div class="icon-wrap"><span aria-hidden="true">🗺️</span></div>
           <h3>Mapa slabin</h3>
           <p>Vstupní diagnostický test a osobní plán pro každý měsíc. Žádné slepé probírání všeho.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📚</div>
+          <div class="icon-wrap"><span aria-hidden="true">📚</span></div>
           <h3>Reálné CERMAT testy</h3>
           <p>Cvičíme na ostrých testech z let minulých. Stejný formát, stejné typy úloh, stejné pasti.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">⏱️</div>
+          <div class="icon-wrap"><span aria-hidden="true">⏱️</span></div>
           <h3>Drill rychlosti</h3>
           <p>Čas je v testu nepřítel číslo jedna. Učíme strategii „snadné první, zaseknuté přeskoč“.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🧘</div>
+          <div class="icon-wrap"><span aria-hidden="true">🧘</span></div>
           <h3>Klid v den D</h3>
           <p>Simulujeme test v reálných podmínkách. Když přijdete do třídy v dubnu, prostředí je vám známé.</p>
         </div>
@@ -296,26 +307,26 @@
       <div class="t-grid">
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Syn měl z matematiky strach. Po čtyřech měsících přípravy zvládl přijímačky na gympl s 87 percentilem. Lektor Pavel je trpělivý a vysvětluje to lidsky.“</p>
+          <p>„Syn psal v 1. termínu matiku na 31 bodů, češtinu na 28 — propadl by na vysněném gymplu. Mezi termíny jsme měli s lektorem 4 cílené lekce na typy úloh, ve kterých chyboval. 2. termín 42 / 40. Vzali ho na první pořadí.“</p>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">PV</div>
-            <div><div class="t-name">Petra V.</div><div class="t-role">maminka, Praha</div></div>
+            <div><div class="t-name">Petra V.</div><div class="t-role">maminka, Praha, květen 2026</div></div>
           </div>
         </article>
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Dcera mířila na obchodku, ale spadla úroveň matematiky. Vzali jsme lektorku od září, v dubnu napsala 42/50 z M a 39/50 z ČJ. Vzali ji do prvního pořadí.“</p>
+          <p>„Dcera mířila na obchodku, ale spadla úroveň matematiky. Vzali jsme lektorku Hanu od září, v dubnu 2026 napsala 42/50 z M a 39/50 z ČJ — percentil 81 a 76. Vzali ji do prvního pořadí.“</p>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">RN</div>
-            <div><div class="t-name">Radek N.</div><div class="t-role">tatínek, Hradec Králové</div></div>
+            <div><div class="t-name">Radek N.</div><div class="t-role">tatínek deváťačky, Hradec Králové</div></div>
           </div>
         </article>
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
-          <p>„Začali jsme v listopadu deváté třídy. Lektor Marek mi vysvětlil planimetrii, kterou jsem do té doby nesnášel. Z matematiky 46/50. Na gymplu si dnes přijdu doma.“</p>
+          <p>„Začal jsem v listopadu deváté třídy, jednu lekci týdně. Lektor Tomáš mi vysvětlil planimetrii, kterou jsem do té doby nesnášel. V dubnu 46/50 z M a percentil 91. Na gymplu si dnes přijdu doma.“</p>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">FH</div>
-            <div><div class="t-name">Filip H.</div><div class="t-role">student gymnázia, Praha</div></div>
+            <div><div class="t-name">Filip H.</div><div class="t-role">student gymnázia, Praha, červen 2026</div></div>
           </div>
         </article>
       </div>

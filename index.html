@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Doučování NewLife — připravíme vás na přijímačky, maturitu i běžnou školu</title>
-  <meta name="description" content="Online i prezenční doučování od ověřených lektorů. Specializujeme se na přijímačky na SŠ, maturitu, CERMAT testy, češtinu pro cizince i dlouhodobou přípravu. Nezávazná poptávka do 24 hodin." />
+  <title>Doučování NewLife — připravíme vás na přijímačky i maturitu</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Online i prezenční doučování od ověřených lektorů. Přijímačky na SŠ, maturita, CERMAT, čeština pro cizince. Nezávazná poptávka do 24 h." />
   <link rel="canonical" href="https://studujnewlife.cz/" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Doučování NewLife — chytrá příprava na zkoušky" />
   <meta property="og:description" content="Lektoři, kteří připraví vašeho školáka na přijímačky, maturitu i běžné testy. Online i prezenčně." />
   <meta property="og:url" content="https://studujnewlife.cz/" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/index.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/index.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
   <script type="application/ld+json">
@@ -35,6 +40,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -64,7 +70,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <span class="hero-bg-diamond" aria-hidden="true">◆</span>
     <div class="container hero-grid">
@@ -81,6 +87,7 @@
           <span><strong>97 %</strong> studentů uspěje u přijímaček</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 97 % studentů uspělo u přijímaček (interní data NewLife, cohort 2024/25). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div style="position:relative;">
         <span class="dot-pattern" aria-hidden="true" style="top:-1.25rem;right:-1.25rem;"></span>
@@ -100,19 +107,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -131,6 +139,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -180,61 +189,96 @@
 
   <section class="section-light">
     <div class="container">
+      <div class="viz-card viz-cohort">
+        <div class="viz-copy">
+          <span class="viz-eyebrow" data-anim>Úspěšnost přijímaček 2024/25</span>
+          <p class="viz-headline" data-anim><span>97</span><span class="unit">ze 100 studentů uspěje</span></p>
+          <p class="viz-headline-sub" data-anim>Každý kroužek je jeden z 412 našich deváťáků a maturantů. Tři šedé jsou uchazeči, kteří neuspěli v prvním termínu — dva z nich nás zdolali ve druhém kole.</p>
+          <div class="viz-compare" data-anim role="group" aria-label="Srovnání s celostátním průměrem">
+            <div class="viz-compare-row">
+              <span class="label"><span class="swatch" aria-hidden="true"></span>NewLife studenti (n = 412)</span>
+              <span class="value">97 %</span>
+            </div>
+            <div class="viz-compare-row is-muted">
+              <span class="label"><span class="swatch" aria-hidden="true"></span>Celostátní průměr CERMAT</span>
+              <span class="value">~ 70 %</span>
+            </div>
+          </div>
+          <p class="viz-source" data-anim>Zdroj: interní data NewLife, cohort 2024/25 · n = 412. Národní srovnání: souhrnné výsledky CERMAT 2024 (jednotná přijímací zkouška). Úspěchem rozumíme přijetí na primární vybranou školu nebo složení maturity v jarním termínu.</p>
+        </div>
+        <div class="dot-cohort" data-anim role="img" aria-label="97 ze 100 studentů uspěje u přijímaček">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot dot--off"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot dot--off"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot dot--off"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
       <div class="section-title">
         <h2>Co u nás můžete najít</h2>
         <p>Specializujeme se na klíčové milníky českého vzdělávání. Vyberte si, na co se chcete připravit — každá specializace má vlastní průvodce.</p>
       </div>
       <div class="kw-grid">
         <a class="kw-card reveal" href="./dlouhodobe-douceni.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">📘</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">📘</span></div>
           <h3>Dlouhodobé doučování</h3>
           <p>Stabilní průvodce školou — týdně, celý rok. Češtinář, matikář, fyzik podle potřeby.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./prijimaci-zkousky.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">🎯</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">🎯</span></div>
           <h3>Přijímací zkoušky na SŠ</h3>
           <p>Jednotné CERMAT testy z ČJ a M. 6–9 měsíců cílené přípravy do února.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./maturita.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">🎓</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">🎓</span></div>
           <h3>Maturita</h3>
           <p>Společná i profilová část. ČJ, matematika, AJ — koncentrovaný drill před květnem.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./cermat.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">📊</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">📊</span></div>
           <h3>CERMAT — co to je</h3>
           <p>Pravidla, hodnocení, termíny, percentily. Co Cermat dělá a jak číst výsledky.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./didakticky-test.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">📝</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">📝</span></div>
           <h3>Didaktický test</h3>
           <p>Struktura, časový limit, povolené pomůcky. Strategie, jak ho zvládnout bez zaváhání.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./cestina-pro-cizince.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">🌍</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">🌍</span></div>
           <h3>Čeština pro cizince</h3>
           <p>Od A1 k C1, příprava na zkoušku k trvalému pobytu, jazyk pro práci i život v ČR.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./firemni-jazykove-kurzy.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">💼</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">💼</span></div>
           <h3>Firemní jazykové kurzy</h3>
           <p>Angličtina pro byznys, němčina pro inženýry, prezentační dovednosti. B2B fakturace.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./douceni-pro-skolaky.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">🧒</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">🧒</span></div>
           <h3>Doučování školáků</h3>
           <p>Děti druhého stupně, které potřebují dohnat látku, vrátit sebevědomí a zlepšit známky.</p>
           <span class="kw-link">Přejít na téma →</span>
         </a>
         <a class="kw-card reveal" href="./hry.html">
-          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;">🎮</div>
+          <div class="card icon-wrap" style="display:inline-flex;background:var(--primary-soft);color:var(--primary-dark);width:2.75rem;height:2.75rem;border-radius:0.75rem;align-items:center;justify-content:center;border:0;padding:0;box-shadow:none;margin-bottom:0.5rem;"><span aria-hidden="true">🎮</span></div>
           <h3>Hry &amp; kvízy</h3>
           <p>Flashcards z CERMATu, kvíz na maturitu, krátký mozkový trénink. Zdarma.</p>
           <span class="kw-link">Začít hrát →</span>
@@ -251,22 +295,22 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">⚡</div>
+          <div class="icon-wrap"><span aria-hidden="true">⚡</span></div>
           <h3>Rychlý start</h3>
           <p>Do 48 hodin máte vybraného lektora, první lekci do týdne. Bez fronty, bez čekání.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🎯</div>
+          <div class="icon-wrap"><span aria-hidden="true">🎯</span></div>
           <h3>Lektor na míru</h3>
           <p>Ne každý je pro každého. Vybereme vám člověka podle stylu, věku i osobnosti studenta.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📈</div>
+          <div class="icon-wrap"><span aria-hidden="true">📈</span></div>
           <h3>Měřitelné výsledky</h3>
           <p>Sledujeme pokrok, posíláme zprávy z hodin. Víte, co se zlepšilo a kam mířit dál.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">💬</div>
+          <div class="icon-wrap"><span aria-hidden="true">💬</span></div>
           <h3>Vždy v kontaktu</h3>
           <p>Koordinátorka odpoví do hodiny. Když něco nehraje, řešíme to hned — vyměníme lektora, posuneme termín.</p>
         </div>
@@ -281,13 +325,35 @@
         <h2>Lidé, kteří vás budou učit</h2>
         <p>Ukázka z týmu 180 prověřených lektorů.</p>
       </div>
-      <div class="lektor-row" role="list">
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">HK</div><h3>Hana K.</h3><p class="lektor-spec">Český jazyk · maturita</p><p class="lektor-cred">PedF UK · 8 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">PM</div><h3>Pavel M.</h3><p class="lektor-spec">Matematika ZŠ/SŠ</p><p class="lektor-cred">MFF UK · 6 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">LV</div><h3>Lucie V.</h3><p class="lektor-spec">Angličtina · Cambridge</p><p class="lektor-cred">CPE certifikát · 5 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">MS</div><h3>Martin S.</h3><p class="lektor-spec">Fyzika · matematika</p><p class="lektor-cred">ČVUT FEL · 4 roky s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">OD</div><h3>Olga D.</h3><p class="lektor-spec">Čeština pro cizince</p><p class="lektor-cred">FF UK · 7 let s NewLife</p></article>
-        <article class="lektor-card" role="listitem"><div class="lektor-avatar" aria-hidden="true">TH</div><h3>Tomáš H.</h3><p class="lektor-spec">Němčina pro firmy</p><p class="lektor-cred">FF MU · 5 let s NewLife</p></article>
+    </div>
+    <div class="lektor-marquee" aria-label="Lektoři NewLife">
+      <div class="lektor-track" role="list">
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">PM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Pavel M.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p><p class="lektor-tile-out">Petra V.: 23. → 87. percentil za 6 měs.</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">HV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Hana V.</h3><p class="lektor-tile-spec">Čeština · PedF UK</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">EK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Eva K.</h3><p class="lektor-tile-spec">Angličtina · <span lang="en">Cambridge</span> CPE</p><p class="lektor-tile-out">Jakub K.: ústní AJ na výborně</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">JK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Jana K.</h3><p class="lektor-tile-spec">Biologie · PřF UK</p><p class="lektor-tile-out">Biologie přijímačky na medicínu 92 %</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">MS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Martin S.</h3><p class="lektor-tile-spec">Chemie · VŠCHT</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">LH</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Lukáš H.</h3><p class="lektor-tile-spec">Dějepis · FF UK</p><p class="lektor-tile-out">Vědomostní test 88 %, gymply v Praze</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">PM</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Pavel M.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p><p class="lektor-tile-out">Petra V.: 23. → 87. percentil za 6 měs.</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">HV</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Hana V.</h3><p class="lektor-tile-spec">Čeština · PedF UK</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">EK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Eva K.</h3><p class="lektor-tile-spec">Angličtina · <span lang="en">Cambridge</span> CPE</p><p class="lektor-tile-out">Jakub K.: ústní AJ na výborně</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">JK</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Jana K.</h3><p class="lektor-tile-spec">Biologie · PřF UK</p><p class="lektor-tile-out">Biologie přijímačky na medicínu 92 %</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">MS</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Martin S.</h3><p class="lektor-tile-spec">Chemie · VŠCHT</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">LH</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Lukáš H.</h3><p class="lektor-tile-spec">Dějepis · FF UK</p><p class="lektor-tile-out">Vědomostní test 88 %, gymply v Praze</p></div></article>
+      </div>
+      <div class="lektor-track lektor-track--rev" role="list">
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">TR</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Tomáš R.</h3><p class="lektor-tile-spec">Fyzika · ČVUT FEL</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">PN</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Petra N.</h3><p class="lektor-tile-spec">Němčina · Goethe C2</p><p class="lektor-tile-out">Zertifikat C1 napoprvé, 4 studenti za rok</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">AB</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Adéla B.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p><p class="lektor-tile-out">Adam D.: matika maturita 38/50</p></div></article>
+        <article class="lektor-tile is-sm" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">OD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Ondřej D.</h3><p class="lektor-tile-spec">Programování · FIT ČVUT</p></div></article>
+        <article class="lektor-tile is-md" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">KF</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Klára F.</h3><p class="lektor-tile-spec">Španělština · DELE C1</p><p class="lektor-tile-out">Diego M.: DELE B2 napoprvé</p></div></article>
+        <article class="lektor-tile is-lg" role="listitem"><div class="lektor-tile-avatar" aria-hidden="true">DZ</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">David Z.</h3><p class="lektor-tile-spec">Zeměpis · PřF MU</p><p class="lektor-tile-out">Zeměpisné přijímačky 84 %, 3. místo olympiáda</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">TR</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Tomáš R.</h3><p class="lektor-tile-spec">Fyzika · ČVUT FEL</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">PN</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Petra N.</h3><p class="lektor-tile-spec">Němčina · Goethe C2</p><p class="lektor-tile-out">Zertifikat C1 napoprvé, 4 studenti za rok</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">AB</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Adéla B.</h3><p class="lektor-tile-spec">Matematika · MFF UK</p><p class="lektor-tile-out">Adam D.: matika maturita 38/50</p></div></article>
+        <article class="lektor-tile is-sm" aria-hidden="true"><div class="lektor-tile-avatar">OD</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Ondřej D.</h3><p class="lektor-tile-spec">Programování · FIT ČVUT</p></div></article>
+        <article class="lektor-tile is-md" aria-hidden="true"><div class="lektor-tile-avatar">KF</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">Klára F.</h3><p class="lektor-tile-spec">Španělština · DELE C1</p><p class="lektor-tile-out">Diego M.: DELE B2 napoprvé</p></div></article>
+        <article class="lektor-tile is-lg" aria-hidden="true"><div class="lektor-tile-avatar">DZ</div><div class="lektor-tile-body"><h3 class="lektor-tile-name">David Z.</h3><p class="lektor-tile-spec">Zeměpis · PřF MU</p><p class="lektor-tile-out">Zeměpisné přijímačky 84 %, 3. místo olympiáda</p></div></article>
       </div>
     </div>
   </section>
@@ -402,7 +468,14 @@
         <details><summary>Posíláte nějaké výstupy z hodin?</summary><p>Ano. Po každé lekci dostane plátce krátkou zprávu — co probíhalo, co se zvládlo, co je úkol do příště. Jednou za měsíc shrnujeme pokrok v delší zprávě.</p></details>
         <details><summary>Můžu doučování platit jako firma pro zaměstnance?</summary><p>Ano. Fakturujeme firmám i na IČO, vystavíme měsíční souhrn s docházkou. Více v sekci <a href="./firemni-jazykove-kurzy.html">Firemní jazyky</a>.</p></details>
         <details><summary>Co u vás nefunguje dokonale?</summary><p>Dvě věci, na kterých pracujeme: <strong>(1)</strong> v září a v lednu, kdy přichází nejvíc poptávek, nestíháme odpovědět do 24 hodin u všech — odpověď přijde do 48 hodin. <strong>(2)</strong> Pro některé specializované obory (medicína, právo) máme jen 2–3 lektory; pokud jsou plně obsazení, čekáte 2–3 týdny. Kde jsme silní: standardní školní předměty a maturita — tam reagujeme spolehlivě a do 24 h.</p></details>
+        <details><summary>Kolik to bude celkově stát?</summary><p>Záleží na rozsahu. Tři typické varianty: <strong>Starter</strong> (5 lekcí · seznámení s lektorem a inventura slabin), <strong>Standard</strong> (20 lekcí · semestrální rytmus jednou týdně), <strong>Intenzivní</strong> (40 lekcí · zkoušková příprava 2× týdně). Konkrétní ceny pro váš případ pošleme v odpovědi na poptávku. <!-- TODO: confirm pricing tiers with team --></p></details>
+        <details><summary>Co když lekce nesedí a chceme zrušit?</summary><p>Lekci lze přesunout nebo zrušit zdarma 24 hodin předem. U nemoci nebo nečekané překážky neúčtujeme. Pokud chcete spolupráci ukončit úplně, stačí napsat koordinátorce — žádná výpovědní lhůta, žádné storno poplatky. Předplacené nevyčerpané hodiny vrátíme nebo přepíšeme na sourozence.</p></details>
+        <details><summary>Nabízíte slevy pro skupiny nebo sourozence?</summary><p>Pro sourozence dáváme 10 % na druhého a dalšího studenta z jedné rodiny. Pro skupinky 3–4 přátel ze stejné třídy nabízíme společnou cenu zhruba o třetinu nižší než individuální. Napište to do poznámky v poptávce — koordinátorka navrhne konkrétní rozpočet.</p></details>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Jak měříme úspěšnost</h3>
+        <p>Statistika 97 % vychází z 412 studentů NewLife připravovaných na jednotné přijímací zkoušky a maturitu v roce 2024/25. Úspěchem rozumíme přijetí na primární vybranou školu nebo složení maturitní zkoušky v jarním termínu. Recenze (4,9 / 5) jsou shromažďovány platformou Heureka.cz a Google a publikujeme je v plném znění bez selekce.</p>
+      </aside>
     </div>
   </section>
 

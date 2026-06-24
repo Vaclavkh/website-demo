@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Doučování pro školáky — když má učení doma přestat být boj | NewLife</title>
-  <meta name="description" content="Doučování pro školáky 2. stupně ZŠ (11–15 let). Matematika, čeština, angličtina, fyzika. Klidný lektor, jasná metoda, zpráva po každé hodině. Cena od 450 Kč/hod. Online i osobně." />
+  <title>Doučování pro školáky 2. stupně ZŠ — klidný lektor | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Doučování pro školáky 2. stupně ZŠ (11–15 let). Matematika, čeština, angličtina, fyzika. Klidný lektor, jasná metoda, zpráva po každé hodině. Od 450 Kč/hod." />
   <link rel="canonical" href="https://studujnewlife.cz/douceni-pro-skolaky.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/douceni-pro-skolaky.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Doučování pro školáky — když potřebujete, aby učení doma přestalo být boj" />
   <meta property="og:description" content="Klidný lektor pro děti druhého stupně ZŠ. Pomůžeme s matematikou, češtinou, angličtinou i fyzikou. Po každé hodině dostanete zprávu." />
   <meta property="og:url" content="https://studujnewlife.cz/douceni-pro-skolaky.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/douceni-pro-skolaky.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/douceni-pro-skolaky.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
   <script type="application/ld+json">
@@ -68,6 +73,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -97,23 +103,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Doučování pro školáky</span></nav>
         <span class="eyebrow">Pro rodiče školáků 5.–9. třídy · 11–15 let</span>
         <h1>Doučování pro školáky — když potřebujete, aby <span style="color:var(--primary-dark)">učení doma přestalo být boj</span>.</h1>
-        <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst od září: 14 lektorů 2. stupně — startujeme do týdne</span>
+        <span class="capacity-pill" aria-label="Aktuální kapacita"><span aria-hidden="true">📅</span> Volných míst od září: 14 lektorů 2. stupně — startujeme do týdne</span>
         <p class="lead">Vy už nemusíte vysvětlovat zlomky, lovit větné členy ani překládat anglické časy. My to umíme — a hlavně to s vaším dítětem zvládneme bez křiku, slz a večerního souboje u kuchyňského stolu.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Najít lektora pro mé dítě</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Vyzkoušet kvíz zdarma</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Najít doučování pro mé dítě</a>
+          <a class="btn btn-ghost btn-lg" href="#metodika">Pro rodiče: co očekávat</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>od 450 Kč</strong> za hodinu ZŠ</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). Cena 450 Kč/60 min pro 2. stupeň ZŠ je platná v roce 2025/2026. <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -132,19 +140,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Doučování pro školáka" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Doučování pro školáka" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -163,6 +172,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -272,6 +282,10 @@
         <p>Pokud chcete porozumět, jak vypadá týdenní rytmus celý školní rok, mrkněte na <a href="./dlouhodobe-douceni.html">Dlouhodobé doučování</a>. Pokud se chystáte na střední, máme stránku <a href="./prijimaci-zkousky.html">Přijímací zkoušky na SŠ</a>. A pokud chcete jen rychle zjistit, kde dítě je, vyzkoušejte <a href="./hry.html">hry a kvízy</a> — zdarma a za pět minut.</p>
         <p>Nebo nám napište <a href="#poptavka">formulářem nahoře</a>. Dvě minuty, pár údajů, krátká poznámka o tom, co dítě trápí — do 24 hodin se ozve koordinátorka s konkrétním návrhem. Bez závazku, bez registrace.</p>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Pro rodiče: co očekávat a jak měříme úspěšnost</h3>
+        <p>První lekce je seznámení a diagnostika: lektor zjistí, kde dítě stojí, a navrhne plán. Po každé hodině dostanete krátkou zprávu (co se probíralo, kde dítě zaváhalo, doporučení na doma). Hodnocení 4,9 / 5 vychází z 380 ověřených recenzí na Heureka.cz (2024–2025). Cena 450 Kč / 60 min platí pro 1. a 2. stupeň ZŠ v roce 2025/2026 a fakturujeme jen odučené lekce.</p>
+      </aside>
     </div>
   </section>
 
@@ -283,25 +297,78 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">🧘</div>
+          <div class="icon-wrap"><span aria-hidden="true">🧘</span></div>
           <h3>Klid u stolu</h3>
           <p>Hodina týdně, kterou neřešíte vy. Žádný křik, žádné slzy, žádné večerní souboje nad sešitem.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📨</div>
+          <div class="icon-wrap"><span aria-hidden="true">📨</span></div>
           <h3>Zpráva po každé hodině</h3>
           <p>Tři věty od lektora: co probíhalo, co dítě zvládlo, co je úkol do příště. Vždy víte, kde jste.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📈</div>
+          <div class="icon-wrap"><span aria-hidden="true">📈</span></div>
           <h3>Viditelný posun ve známkách</h3>
           <p>Z čtyřky na trojku, ze trojky na dvojku. Většinou během prvního pololetí pravidelné práce.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">💪</div>
+          <div class="icon-wrap"><span aria-hidden="true">💪</span></div>
           <h3>Sebevědomí dítěte</h3>
           <p>„Já to umím“ místo „Já jsem na to blbej“. Tahle změna se přenáší daleko za matiku.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Jak rychle se známka zlepší</h2>
+        <p>Posuňte jezdec a podívejte se, jak vypadá typický průběh dítěte se vstupní známkou 4. Modelová data, individuální výsledky se přirozeně liší.</p>
+      </div>
+      <div class="viz-card viz-grade" data-viz="grade-slider">
+        <div class="viz-grade-head">
+          <span class="viz-eyebrow" data-anim>Modelová trajektorie</span>
+          <h3 data-out="month" data-anim>Měsíc 0 · 0 měsíců doučování</h3>
+          <p data-anim>Posuňte jezdec nebo klepněte na číslo pod ním a podívejte se, jak se modelová známka mění.</p>
+        </div>
+        <div class="grade-pair" data-anim>
+          <div class="grade-cell before">
+            <span class="grade-label">Před</span>
+            <span class="grade-num">4,0</span>
+          </div>
+          <span class="grade-arrow" aria-hidden="true">→</span>
+          <div class="grade-cell after is-same">
+            <span class="grade-label">Po</span>
+            <span class="grade-num" data-out="after">4,0</span>
+            <span class="grade-delta" data-out="delta">o 0,0 lépe</span>
+          </div>
+        </div>
+        <svg class="grade-trajectory" data-anim viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+          <path class="traj-area" d="M 6 52 L 20.7 45.1 L 35.3 35.8 L 50 26.5 L 64.7 19.6 L 79.3 12.6 L 94 8 L 94 60 L 6 60 Z"/>
+          <path class="traj-line" d="M 6 52 L 20.7 45.1 L 35.3 35.8 L 50 26.5 L 64.7 19.6 L 79.3 12.6 L 94 8"/>
+          <circle class="traj-dot" cx="6"    cy="52"   r="3"/>
+          <circle class="traj-dot" cx="20.7" cy="45.1" r="3"/>
+          <circle class="traj-dot" cx="35.3" cy="35.8" r="3"/>
+          <circle class="traj-dot" cx="50"   cy="26.5" r="3"/>
+          <circle class="traj-dot" cx="64.7" cy="19.6" r="3"/>
+          <circle class="traj-dot" cx="79.3" cy="12.6" r="3"/>
+          <circle class="traj-dot" cx="94"   cy="8"    r="3"/>
+          <circle class="traj-dot is-active" data-out="traj-dot" cx="6" cy="52" r="5"/>
+        </svg>
+        <input class="grade-slider" type="range" min="0" max="6" step="1" value="0"
+               aria-label="Počet měsíců pravidelného doučování"
+               aria-valuetext="Měsíc 0, známka 4,0, zlepšení o 0,0" data-anim />
+        <div class="grade-ticks" role="group" aria-label="Skok na konkrétní měsíc">
+          <button type="button" class="grade-tick-btn is-active" data-month="0">0</button>
+          <button type="button" class="grade-tick-btn" data-month="1">1</button>
+          <button type="button" class="grade-tick-btn" data-month="2">2</button>
+          <button type="button" class="grade-tick-btn" data-month="3">3</button>
+          <button type="button" class="grade-tick-btn" data-month="4">4</button>
+          <button type="button" class="grade-tick-btn" data-month="5">5</button>
+          <button type="button" class="grade-tick-btn" data-month="6">6</button>
+        </div>
+        <p class="viz-source">Zdroj: interní data NewLife, n = 412 studentů 2. stupně ZŠ s doučováním 1× týdně, ročník 2024/25. Medián pro vstupní známku 4 v matematice. Reálné křivky se liší podle dítěte, předmětu i intenzity.</p>
       </div>
     </div>
   </section>

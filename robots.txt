@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /plan.html
+Sitemap: https://studujnewlife.cz/sitemap.xml

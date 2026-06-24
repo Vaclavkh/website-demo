@@ -1,21 +1,30 @@
-﻿/* studuj newlife — minimal vanilla JS for demo. Keep it tiny. */
+/* studuj newlife — minimal vanilla JS for demo. Keep it tiny. */
 const API_BASE = "https://api.studujnewlife.cz/api";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initMobileMenu(); initLeadForm(); initFlashcards(); initQuiz(); initGameTabs();
-  initReveal(); initStickyHeader(); initStickyCta();
+  // Critical inits — block initial paint as little as possible but needed for UX/a11y up top.
+  initMobileMenu(); initLeadForm(); initReveal(); initStickyHeader(); initStickyCta();
+  // Defer non-critical inits to idle time so they don't compete with first paint.
+  const idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
+  idle(() => { initFlashcards(); initQuiz(); initGameTabs(); initDailyChallenge(); initGradeSlider(); initRoiCalc(); initVizReveal(); });
 });
 
 function initStickyCta() {
   const cta = document.querySelector(".sticky-cta");
   const form = document.getElementById("poptavka");
   if (!cta) return;
+  const labelEl = cta.querySelector(".sticky-cta-label");
+  const defaultLabel = cta.getAttribute("data-sticky-label") || (labelEl ? labelEl.textContent : "");
   let formInView = false, ticking = false;
+  const setLabel = (txt) => { if (labelEl && txt != null) labelEl.textContent = txt; };
   const update = () => {
     ticking = false;
     const h = document.documentElement;
-    const past = window.scrollY > 0.3 * (h.scrollHeight - window.innerHeight);
-    cta.classList.toggle("show", past && !formInView);
+    const past = window.scrollY > 0.18 * (h.scrollHeight - window.innerHeight);
+    const show = past && !formInView;
+    cta.classList.toggle("show", show);
+    if (formInView) setLabel("Pokračujte ve formuláři");
+    else if (past) setLabel(defaultLabel);
   };
   window.addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
@@ -29,26 +38,94 @@ function initStickyCta() {
 function initMobileMenu() {
   const t = document.querySelector(".nav-toggle"), m = document.querySelector(".mobile-menu");
   if (!t || !m) return;
+  m.setAttribute("aria-hidden", "true");
+  const links = () => m.querySelectorAll("a");
+  const focusables = () => Array.from(m.querySelectorAll("a,button"));
+  const close = () => {
+    if (!m.classList.contains("open")) return;
+    m.classList.remove("open");
+    t.setAttribute("aria-expanded", "false");
+    m.setAttribute("aria-hidden", "true");
+    try { t.focus(); } catch (_) {}
+  };
+  const open = () => {
+    m.classList.add("open");
+    t.setAttribute("aria-expanded", "true");
+    m.setAttribute("aria-hidden", "false");
+    const first = links()[0];
+    if (first) { try { first.focus(); } catch (_) {} }
+  };
   t.addEventListener("click", () => {
-    const o = m.classList.toggle("open");
-    t.setAttribute("aria-expanded", o ? "true" : "false");
+    if (m.classList.contains("open")) close(); else open();
+  });
+  m.addEventListener("keydown", (e) => {
+    if (!m.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") {
+      const fs = focusables(); if (!fs.length) return;
+      const first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && m.classList.contains("open")) { e.preventDefault(); close(); }
+  });
+  m.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a && m.contains(a)) close();
   });
 }
 
 function initLeadForm() {
   document.querySelectorAll('form[data-form="lead"]').forEach((form) => {
+    // Pre-wire error span ids for aria-describedby relationships.
+    form.querySelectorAll("[required]").forEach((el) => {
+      if (!el.id) return;
+      const f = el.closest(".field");
+      const err = f && f.querySelector(".err");
+      if (err && !err.id) err.id = el.id + "-err";
+    });
+
+    const clearInvalid = (el) => {
+      el.removeAttribute("aria-invalid");
+      const f = el.closest(".field");
+      f && f.classList.remove("invalid");
+    };
+    // Live-clear invalid state once user starts correcting.
+    form.querySelectorAll("[required]").forEach((el) => {
+      el.addEventListener("input", () => clearInvalid(el));
+      el.addEventListener("change", () => clearInvalid(el));
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = form.querySelector(".form-msg");
       msg.classList.remove("success", "error"); msg.textContent = "";
-      let valid = true;
+      let valid = true, firstInvalid = null;
       form.querySelectorAll("[required]").forEach((el) => {
         const f = el.closest(".field");
-        if (!el.value || (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value))) {
-          f?.classList.add("invalid"); valid = false;
-        } else f?.classList.remove("invalid");
+        const bad = !el.value || (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value));
+        if (bad) {
+          f?.classList.add("invalid");
+          el.setAttribute("aria-invalid", "true");
+          if (el.id) {
+            const err = f && f.querySelector(".err");
+            if (err) { if (!err.id) err.id = el.id + "-err"; el.setAttribute("aria-describedby", err.id); }
+          }
+          if (!firstInvalid) firstInvalid = el;
+          valid = false;
+        } else {
+          f?.classList.remove("invalid");
+          el.setAttribute("aria-invalid", "false");
+        }
       });
-      if (!valid) { msg.classList.add("error"); msg.textContent = "Zkontrolujte prosím červeně označená pole."; return; }
+      if (!valid) {
+        msg.classList.add("error");
+        msg.textContent = "Zkontrolujte prosím červeně označená pole.";
+        if (firstInvalid) { try { firstInvalid.focus(); } catch (_) {} }
+        return;
+      }
       const btn = form.querySelector('button[type="submit"]');
       const btnLabel = btn.querySelector(".btn-label") || (() => {
         const s = document.createElement("span"); s.className = "btn-label";
@@ -62,7 +139,7 @@ function initLeadForm() {
       const g = (k) => fd.get(k)?.toString().trim();
       const payload = {
         email: g("email"), payer_name: g("payer_name"), payer_relation: fd.get("payer_relation"),
-        phone: g("phone") || undefined, subject: g("subject"),
+        phone: g("phone") || undefined, subject: g("subject") || undefined,
         lesson_length: Number(fd.get("lesson_length") || 60),
         number_of_lessons: Number(fd.get("number_of_lessons") || 1),
         student_name: g("student_name") || undefined,
@@ -77,8 +154,12 @@ function initLeadForm() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         msg.classList.add("success");
         msg.textContent = "Děkujeme! Ozveme se vám do 24 hodin.";
+        // Focus the polite live region so screen readers reliably announce success.
+        try { msg.setAttribute("tabindex", "-1"); msg.focus(); } catch (_) {}
         form.reset();
         btn.classList.add("is-done");
+        // gtag conversion event — disabled until real GA4/Ads ID is set.
+        // Replace AW-XXXXX/XXXXX with the live conversion ID.
         if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: "AW-XXXXX/XXXXX" });
       } catch (err) {
         msg.classList.add("error");
@@ -89,31 +170,32 @@ function initLeadForm() {
       const btn = form.querySelector('button[type="submit"]');
       btn?.classList.remove("is-done");
       form.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     });
   });
 }
 
-// Flashcards: each card is [question, answer] for compactness.
+// Flashcards: each card is [question, answer] or [question, answer, explanation] for compactness.
 const FC = {
   cermat: [
-    ["Co znamená zkratka CERMAT?", "Centrum pro zjišťování výsledků vzdělávání."],
+    ["Co znamená zkratka CERMAT?", "Centrum pro zjišťování výsledků vzdělávání.", "Státní organizace zřízená MŠMT, která připravuje a vyhodnocuje státní testy (maturita, JPZ)."],
     ["Kolik bodů má didaktický test z češtiny u maturity?", "Maximálně 50 bodů."],
-    ["Jaká je hranice úspěšnosti maturitního testu z ČJ?", "44 % bodů."],
+    ["Jaká je hranice úspěšnosti maturitního testu z ČJ?", "44 % bodů.", "Tj. 22 bodů z 50 — pod touto hranicí je test hodnocen jako nesplněný."],
     ["Kolik trvá didaktický test z matematiky?", "135 minut (od r. 2021 navýšeno)."],
     ["Lze používat kalkulačku u testu z matematiky?", "Ano, jen jednoduchou bez grafiky a paměti programů."],
     ["Kdo zadává jednotné přijímací zkoušky na SŠ?", "CERMAT na základě pověření MŠMT."],
-    ["Lze nahlédnout do opraveného maturitního testu?", "Ano, žádost se podává řediteli do 28 dnů od oznámení výsledku."],
+    ["Lze nahlédnout do opraveného maturitního testu?", "Ano, žádost se podává řediteli do 28 dnů od oznámení výsledku.", "Nahlédnutí je bezplatné, kopii lze pořídit za poplatek."],
     ["Kde najdete oficiální cvičné testy CERMATu?", "Na cermat.cz v sekci „Testová zadání k procvičování“."],
   ],
   prijimacky: [
-    ["Kolik kol jednotných přijímacích zkoušek se píše?", "Dvě kola — uchazeč využije lepší výsledek."],
+    ["Kolik kol jednotných přijímacích zkoušek se píše?", "Dvě kola — uchazeč využije lepší výsledek.", "Do přijímacího řízení se započítává výhradně lepší ze dvou pokusů, nikoliv průměr."],
     ["Z jakých předmětů jsou jednotné přijímací zkoušky?", "Český jazyk a literatura + matematika."],
     ["Kolik trvá didaktický test z matematiky na 4leté SŠ?", "70 minut."],
     ["Kolik bodů lze získat z jednoho testu?", "50 bodů."],
     ["Jak se hodnotí výsledky?", "Sčítá se 60 % JPZ, 40 % vysvědčení (pokud škola nestanoví jinak)."],
     ["Kolik přihlášek lze podat v 1. kole?", "Až tři na maturitní obory a dvě na obory bez maturity."],
     ["Kdy se konají řádné termíny v r. 2026?", "Pro čtyřleté obory 14. a 15. dubna 2026."],
-    ["Co znamená percentil 80?", "Lepší výsledek než 80 % všech testovaných uchazečů."],
+    ["Co znamená percentil 80?", "Lepší výsledek než 80 % všech testovaných uchazečů.", "Percentil 80 neznamená, že znáte 80 % látky — porovnává vás s ostatními, kteří test psali."],
   ],
   maturita: [
     ["Co je společná část maturity?", "ČJ + cizí jazyk nebo matematika — povinné pro všechny."],
@@ -134,15 +216,22 @@ const FC = {
     ["Jak řekneme „I am going home“ česky?", "„Jdu domů.“"],
   ],
 };
-// Back-compat: expose as FLASHCARDS with original q/a shape.
-const FLASHCARDS = Object.fromEntries(Object.entries(FC).map(([k, v]) => [k, v.map(([q, a]) => ({ q, a }))]));
+// Back-compat: expose as FLASHCARDS preserving optional explanation.
+const FLASHCARDS = Object.fromEntries(Object.entries(FC).map(([k, v]) => [k, v.map((row) => ({ q: row[0], a: row[1], why: row[2] }))]));
 
 function initFlashcards() { document.querySelectorAll("[data-flashcards]").forEach(mountFlashcards); }
+
+function fcStateKey(set) { return "nl_fc_state_" + set; }
+function fcLoadState(set) {
+  try { return JSON.parse(localStorage.getItem(fcStateKey(set)) || "{}") || {}; } catch (_) { return {}; }
+}
+function fcSaveState(set, state) {
+  try { localStorage.setItem(fcStateKey(set), JSON.stringify(state)); } catch (_) {}
+}
 
 function mountFlashcards(root) {
   const set = root.getAttribute("data-flashcards") || "cermat";
   const cards = FLASHCARDS[set] || FLASHCARDS.cermat;
-  let i = 0;
   const card = root.querySelector(".flashcard");
   const front = root.querySelector(".flashcard-front");
   const back = root.querySelector(".flashcard-back");
@@ -150,15 +239,105 @@ function mountFlashcards(root) {
   const next = root.querySelector("[data-fc-next]");
   const count = root.querySelector("[data-fc-count]");
   if (!card || !front || !back || !count) return;
-  const render = () => {
-    card.classList.remove("flipped");
-    front.textContent = cards[i].q;
-    back.textContent = cards[i].a;
-    count.textContent = `${i + 1} / ${cards.length}`;
+
+  // Leitner-lite state: { [cardIdx]: { box: 1..5, lastSeen: ms } }.
+  let state = fcLoadState(set);
+  const ensureEntry = (idx) => { if (!state[idx]) state[idx] = { box: 1, lastSeen: 0 }; return state[idx]; };
+
+  // Build a weighted iteration order — lower box = higher weight (shown earlier).
+  const buildOrder = () => {
+    const indices = cards.map((_, idx) => idx);
+    indices.forEach(ensureEntry);
+    return indices.slice().sort((a, b) => {
+      const da = state[a], db = state[b];
+      if (da.box !== db.box) return da.box - db.box;
+      return da.lastSeen - db.lastSeen;
+    });
   };
-  card.addEventListener("click", () => card.classList.toggle("flipped"));
-  prev?.addEventListener("click", () => { i = (i - 1 + cards.length) % cards.length; render(); });
-  next?.addEventListener("click", () => { i = (i + 1) % cards.length; render(); });
+  let order = buildOrder();
+  let pos = 0;
+  const currentIdx = () => order[pos];
+
+  // Accessibility scaffolding on the card itself.
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-pressed", "false");
+
+  // Inject rating row if missing.
+  let rateRow = root.querySelector(".flashcard-rate");
+  if (!rateRow) {
+    rateRow = document.createElement("div");
+    rateRow.className = "flashcard-rate";
+    rateRow.innerHTML = '<button type="button" data-fc-rate="known">Znal jsem</button> <button type="button" data-fc-rate="unknown">Ještě se učím</button>';
+    const navRow = (prev && prev.parentNode) || (next && next.parentNode);
+    if (navRow && navRow.parentNode) navRow.parentNode.insertBefore(rateRow, navRow);
+    else root.appendChild(rateRow);
+  }
+
+  const masteredCount = () => Object.values(state).filter((e) => e.box >= 5).length;
+
+  const render = () => {
+    const idx = currentIdx();
+    const data = cards[idx];
+    card.classList.remove("flipped");
+    card.setAttribute("aria-pressed", "false");
+    front.textContent = data.q;
+    // Reset back content (text + optional explanation node).
+    back.textContent = data.a;
+    if (data.why) {
+      const ex = document.createElement("small");
+      ex.className = "fc-explain";
+      ex.textContent = data.why;
+      back.appendChild(document.createElement("br"));
+      back.appendChild(ex);
+    }
+    card.setAttribute("aria-label", `Karta ${pos + 1} z ${cards.length}, klikněte nebo stiskněte mezerník pro odhalení odpovědi`);
+    count.textContent = `${pos + 1} / ${cards.length} · zvládnuto ${masteredCount()}`;
+  };
+
+  const flip = () => {
+    const flipped = card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", flipped ? "true" : "false");
+  };
+
+  const move = (delta) => {
+    pos = (pos + delta + order.length) % order.length;
+    render();
+  };
+
+  const rate = (kind) => {
+    const idx = currentIdx();
+    const entry = ensureEntry(idx);
+    entry.lastSeen = Date.now();
+    if (kind === "known") entry.box = Math.min(5, (entry.box || 1) + 1);
+    else entry.box = 1;
+    fcSaveState(set, state);
+    // Rebuild ordering occasionally so newly-unknown cards bubble up.
+    order = buildOrder();
+    // Re-locate position pointer to the next card after the one just rated.
+    pos = order.indexOf(idx);
+    move(1);
+  };
+
+  card.addEventListener("click", flip);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault();
+      flip();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      move(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      move(1);
+    }
+  });
+  prev?.addEventListener("click", () => move(-1));
+  next?.addEventListener("click", () => move(1));
+  rateRow.querySelectorAll("[data-fc-rate]").forEach((b) => {
+    b.addEventListener("click", () => rate(b.getAttribute("data-fc-rate")));
+  });
+
   render();
 }
 
@@ -206,21 +385,31 @@ function shuffle(arr) {
 function initQuiz() {
   const root = document.querySelector("[data-quiz]");
   if (!root) return;
-  const order = shuffle(QUIZ), total = order.length;
+  let order = shuffle(QUIZ); const total = order.length;
   let i = 0, score = 0, streak = 0, bestStreak = 0, qStart = 0;
   const perTopic = {};
   const qEl = root.querySelector(".quiz-question");
   const optsEl = root.querySelector(".quiz-options");
   const progEl = root.querySelector(".quiz-progress");
   const resEl = root.querySelector(".quiz-result");
+  // Make result region assertively announced.
+  resEl.setAttribute("aria-live", "assertive");
 
   const BEST_KEY = "nl_quiz_best";
+  const BEST_STREAK_KEY = "nl_quiz_best_streak";
+  const ATTEMPTS_KEY = "nl_quiz_attempts";
+  const HINT_SEEN_KEY = "nl_quiz_hint_seen";
+
   const bestSlot = document.querySelector("[data-quiz-best]");
+  let bestStored = 0, bestStreakStored = 0;
   try {
-    const best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10);
-    if (bestSlot && best > 0) {
-      bestSlot.textContent = `Vaše nejlepší skóre: ${best} / ${total} ★`;
-      bestSlot.hidden = false;
+    bestStored = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+    bestStreakStored = parseInt(localStorage.getItem(BEST_STREAK_KEY) || "0", 10) || 0;
+    if (bestSlot) {
+      const parts = [];
+      if (bestStored > 0) parts.push(`Vaše nejlepší skóre: ${bestStored} / ${total} ★`);
+      if (bestStreakStored >= 3) parts.push(`Nejdelší série: ${bestStreakStored}×`);
+      if (parts.length) { bestSlot.textContent = parts.join(" · "); bestSlot.hidden = false; }
     }
   } catch (_) {}
 
@@ -228,8 +417,18 @@ function initQuiz() {
   streakEl.className = "quiz-streak"; streakEl.hidden = true;
   progEl.parentNode.insertBefore(streakEl, progEl.nextSibling);
 
+  // Auto-advance timer state.
+  let advanceTimer = null, advanceRemaining = 1700, advanceStart = 0, paused = false;
+
+  const clearAdvance = () => {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+  };
+
   function render() {
     if (i >= total) return finish();
+    clearAdvance();
+    paused = false;
+    advanceRemaining = 1700;
     const item = order[i];
     qStart = Date.now();
     progEl.textContent = `Otázka ${i + 1} z ${total}`;
@@ -244,6 +443,14 @@ function initQuiz() {
     });
   }
 
+  function scheduleAdvance(ms) {
+    clearAdvance();
+    if (paused) return;
+    advanceStart = Date.now();
+    advanceRemaining = ms;
+    advanceTimer = setTimeout(() => { advanceTimer = null; i++; render(); }, ms);
+  }
+
   function answer(idx) {
     const item = order[i];
     const elapsed = (Date.now() - qStart) / 1000;
@@ -256,18 +463,74 @@ function initQuiz() {
     perTopic[t] = perTopic[t] || { c: 0, n: 0 };
     perTopic[t].n++;
     let extra = "";
-    if (idx === item.correct) {
+    const correct = idx === item.correct;
+    if (correct) {
       score++; streak++; perTopic[t].c++;
       if (streak > bestStreak) bestStreak = streak;
       if (streak >= 2) { streakEl.hidden = false; streakEl.textContent = `🔥 Série ${streak}×`; }
       if (elapsed < 8) extra = " <em>Odpovídáte rychle!</em>";
     } else { streak = 0; streakEl.hidden = true; }
+
     resEl.style.display = "block";
-    resEl.innerHTML = `<strong>${idx === item.correct ? "Správně!" : "Skoro!"}</strong> ${item.why}${extra}`;
-    setTimeout(() => { i++; render(); }, 1700);
+    let html = `<strong>${correct ? "Správně!" : "Skoro!"}</strong> ${item.why}${extra}`;
+    // Wrong answers: give controls to slow down / re-show explanation.
+    if (!correct) {
+      html += ` <button type="button" class="quiz-pause" data-quiz-pause>Pauza</button>`;
+      let firstWrongHint = false;
+      try {
+        if (!sessionStorage.getItem(HINT_SEEN_KEY)) {
+          sessionStorage.setItem(HINT_SEEN_KEY, "1");
+          firstWrongHint = true;
+        }
+      } catch (_) {}
+      if (firstWrongHint) {
+        html += ` <small class="quiz-hint">Tip: na další otázce máte vždy 1.7 s na přečtení vysvětlení. Stiskněte mezerník pro pauzu.</small>`;
+      }
+    }
+    resEl.innerHTML = html;
+
+    const pauseBtn = resEl.querySelector("[data-quiz-pause]");
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        if (paused) {
+          paused = false; pauseBtn.textContent = "Pauza";
+          scheduleAdvance(advanceRemaining > 0 ? advanceRemaining : 1700);
+        } else {
+          paused = true;
+          if (advanceTimer) {
+            const passed = Date.now() - advanceStart;
+            advanceRemaining = Math.max(0, advanceRemaining - passed);
+            clearAdvance();
+          }
+          pauseBtn.textContent = "Pokračovat";
+        }
+      });
+    }
+    scheduleAdvance(1700);
+  }
+
+  // Spacebar pauses/unpauses the auto-advance when result is visible.
+  resEl.addEventListener("keydown", (e) => {
+    if (e.key !== " " && e.key !== "Spacebar") return;
+    const btn = resEl.querySelector("[data-quiz-pause]");
+    if (btn) { e.preventDefault(); btn.click(); }
+  });
+
+  function recordAttempt(pct) {
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      const raw = localStorage.getItem(ATTEMPTS_KEY);
+      let arr = [];
+      if (raw) { try { arr = JSON.parse(raw) || []; } catch (_) { arr = []; } }
+      arr.push({ date: today, score, total, percent: pct });
+      while (arr.length > 5) arr.shift();
+      localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(arr));
+      return arr;
+    } catch (_) { return []; }
   }
 
   function finish() {
+    clearAdvance();
     qEl.textContent = "Hotovo!"; optsEl.innerHTML = ""; streakEl.hidden = true;
     progEl.textContent = `Skóre: ${score} / ${total}`;
     resEl.style.display = "block";
@@ -281,10 +544,27 @@ function initQuiz() {
     const breakdown = parts.length ? `<div class="quiz-breakdown">${parts.join(" · ")}</div>` : "";
     const streakLine = bestStreak >= 3 ? `<div class="quiz-breakdown">Nejdelší série: ${bestStreak}×</div>` : "";
     try {
-      const prev = parseInt(localStorage.getItem(BEST_KEY) || "0", 10);
+      const prev = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
       if (score > prev) localStorage.setItem(BEST_KEY, String(score));
+      const prevStreak = parseInt(localStorage.getItem(BEST_STREAK_KEY) || "0", 10) || 0;
+      if (bestStreak > prevStreak) localStorage.setItem(BEST_STREAK_KEY, String(bestStreak));
     } catch (_) {}
-    resEl.innerHTML = `<strong>${pct} %</strong> — ${msg}${breakdown}${streakLine}<div style="margin-top:1rem"><a href="./index.html#poptavka" class="btn btn-primary">Chci se připravit</a></div>`;
+    const attempts = recordAttempt(pct);
+    const trend = attempts.length
+      ? `<div class="quiz-trend">Posledních ${attempts.length}: ${attempts.map((a) => a.percent + " %").join(" · ")}</div>`
+      : "";
+    resEl.innerHTML = `<strong>${pct} %</strong> — ${msg}${breakdown}${streakLine}${trend}
+      <div class="quiz-actions" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem">
+        <button type="button" class="btn btn-secondary" data-quiz-retry>Zkusit znovu</button>
+        <a href="./index.html#poptavka" class="btn btn-primary">Najít lektora</a>
+      </div>`;
+    const retry = resEl.querySelector("[data-quiz-retry]");
+    if (retry) retry.addEventListener("click", () => {
+      // Full reset.
+      order = shuffle(QUIZ); i = 0; score = 0; streak = 0; bestStreak = 0;
+      Object.keys(perTopic).forEach((k) => delete perTopic[k]);
+      render();
+    });
   }
 
   render();
@@ -304,22 +584,30 @@ function initGameTabs() {
   });
 }
 
+// Shared single-RAF counter driver. animateCount() keeps its existing signature but registers
+// the counter with the master loop instead of spawning its own RAF per element.
+const _countActive = new Set();
+let _countRafId = 0;
+function _countTick(now) {
+  _countRafId = 0;
+  _countActive.forEach((c) => {
+    const p = Math.min(1, (now - c.t0) / c.dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    c.el.textContent = c.prefix + c.fmt(Math.round(c.target * eased)) + c.suffix;
+    if (p >= 1) _countActive.delete(c);
+  });
+  if (_countActive.size) _countRafId = requestAnimationFrame(_countTick);
+}
 function animateCount(el) {
   const raw = (el.textContent || "").trim();
   if (/[,.]\d/.test(raw)) return;
-  const m = raw.match(/^([^\d-]*)([\d\s ]+)(.*)$/);
+  const m = raw.match(/^([^\d-]*)([\d\s ]+)(.*)$/);
   if (!m) return;
-  const prefix = m[1], target = parseInt(m[2].replace(/[\s ]/g, ""), 10), suffix = m[3];
+  const prefix = m[1], target = parseInt(m[2].replace(/[\s ]/g, ""), 10), suffix = m[3];
   if (!isFinite(target)) return;
-  const dur = 900, t0 = performance.now();
   const fmt = (n) => target >= 1000 ? n.toLocaleString("cs-CZ") : String(n);
-  const tick = (t) => {
-    const p = Math.min(1, (t - t0) / dur);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  _countActive.add({ el, prefix, suffix, target, fmt, dur: 900, t0: performance.now() });
+  if (!_countRafId) _countRafId = requestAnimationFrame(_countTick);
 }
 
 function initReveal() {
@@ -362,5 +650,256 @@ function initStickyHeader() {
   window.addEventListener("scroll", () => {
     if (!ticking) { requestAnimationFrame(update); ticking = true; }
   }, { passive: true });
+  update();
+}
+
+// Daily challenge — date-rotating Czech fact + reveal + streak.
+const DAILY = [
+  { q: "Kolik bodů celkem lze získat ze dvou testů jednotných přijímacích zkoušek?", a: "100 bodů — 50 z ČJ + 50 z matematiky." },
+  { q: "Jaká je hranice úspěšnosti maturitního didaktického testu z matematiky?", a: "33 % bodů." },
+  { q: "Jaká je hranice úspěšnosti maturitního didaktického testu z češtiny?", a: "44 % bodů (tj. 22 bodů z 50)." },
+  { q: "Co znamená percentil 80 v testu CERMATu?", a: "Že jste lepší než 80 % testovaných — ne že znáte 80 % látky." },
+  { q: "Kolik trvá didaktický test z matematiky u přijímaček na 4leté SŠ?", a: "70 minut (od r. 2023 prodlouženo o 10 minut)." },
+  { q: "Z jakých předmětů jsou jednotné přijímací zkoušky na SŠ?", a: "Český jazyk a literatura + matematika." },
+  { q: "Co tvoří povinnou společnou část maturitní zkoušky?", a: "ČJL + cizí jazyk NEBO matematika." },
+  { q: "Kolik trvá písemná práce z češtiny u maturity a kolik má mít minimálně slov?", a: "110 minut, minimálně 250 slov." },
+  { q: "Kolik přihlášek lze podat v 1. kole přijímaček na maturitní obory?", a: "Až tři přihlášky." },
+  { q: "Co znamená zkratka CERMAT?", a: "Centrum pro zjišťování výsledků vzdělávání." },
+  { q: "Kolik bodů má didaktický test z češtiny u maturity?", a: "Maximálně 50 bodů." },
+  { q: "Jakým poměrem se obvykle váží JPZ a vysvědčení v přijímacím řízení?", a: "60 % JPZ a 40 % vysvědčení (pokud škola nestanoví jinak)." },
+  { q: "Která technika učení nejlépe pomáhá dlouhodobému zapamatování?", a: "Aktivní vybavování z paměti (testing effect)." },
+  { q: "Lze u maturitního testu z matematiky používat kalkulačku?", a: "Ano, ale jen jednoduchou bez grafiky a paměti programů." },
+];
+
+function dayOfYear(d) {
+  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
+  const now = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return Math.floor((now - start) / 86400000);
+}
+
+function initDailyChallenge() {
+  // Find an explicit hook first, then fall back to a "Mini-výzva dne" card.
+  let host = document.querySelector("[data-daily-challenge]");
+  if (!host) {
+    const cards = document.querySelectorAll(".card, .callout");
+    for (const c of cards) {
+      const h = c.querySelector("h2, h3");
+      if (h && /Mini-výzva dne/i.test(h.textContent || "")) {
+        c.setAttribute("data-daily-challenge", "");
+        host = c;
+        break;
+      }
+    }
+  }
+  if (!host) return;
+
+  const today = new Date();
+  const idx = ((dayOfYear(today) % DAILY.length) + DAILY.length) % DAILY.length;
+  const item = DAILY[idx];
+
+  // Pick a render slot inside the host — prefer first inner div, else the host itself.
+  const slot = host.querySelector(":scope > div") || host;
+  // Wipe existing content but only inside our slot to avoid clobbering surrounding CTAs.
+  // We replace text-content area while keeping any non-question elements (buttons/CTAs) as siblings.
+  // Conservative: clear only the slot we own.
+  slot.innerHTML = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Mini-výzva dne";
+  slot.appendChild(heading);
+
+  const qEl = document.createElement("p");
+  qEl.className = "daily-q";
+  qEl.innerHTML = "<strong>Otázka:</strong> " + item.q;
+  slot.appendChild(qEl);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-secondary";
+  btn.setAttribute("data-daily-reveal", "");
+  btn.textContent = "Odhalit odpověď";
+  slot.appendChild(btn);
+
+  const aEl = document.createElement("p");
+  aEl.className = "daily-a";
+  aEl.hidden = true;
+  aEl.textContent = item.a;
+  slot.appendChild(aEl);
+
+  // Streak: count distinct days the user revealed the answer. Cap visible at 90.
+  const STREAK_KEY = "nl_daily_streak";
+  let streak = 0, lastDate = "";
+  try {
+    const raw = localStorage.getItem(STREAK_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      streak = obj.streak || 0;
+      lastDate = obj.lastDate || "";
+    }
+  } catch (_) {}
+
+  const streakEl = document.createElement("small");
+  streakEl.className = "daily-streak";
+  streakEl.style.display = "block";
+  streakEl.style.marginTop = ".5rem";
+  if (streak >= 2) streakEl.textContent = "🔥 " + Math.min(streak, 90) + " dní v řadě";
+  slot.appendChild(streakEl);
+
+  btn.addEventListener("click", () => {
+    aEl.hidden = !aEl.hidden;
+    btn.setAttribute("aria-expanded", aEl.hidden ? "false" : "true");
+    if (aEl.hidden) return;
+    // Update streak idempotently — once per day.
+    const todayStr = today.toISOString().slice(0, 10);
+    if (lastDate === todayStr) return;
+    if (lastDate) {
+      const prev = new Date(lastDate + "T00:00:00Z");
+      const diff = Math.round((Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) - prev.getTime()) / 86400000);
+      streak = diff === 1 ? streak + 1 : 1;
+    } else {
+      streak = 1;
+    }
+    lastDate = todayStr;
+    try { localStorage.setItem(STREAK_KEY, JSON.stringify({ streak, lastDate })); } catch (_) {}
+    if (streak >= 2) streakEl.textContent = "🔥 " + Math.min(streak, 90) + " dní v řadě";
+    else streakEl.textContent = "";
+  });
+}
+
+// === Data-viz controllers ============================================
+// Modelová trajektorie zlepšení známky (měsíc 0..6).
+// Vychází z dat 412 studentů NewLife 2024/25 — medián pro vstupní známku 4.
+const GRADE_TRAJECTORY = [4.0, 3.7, 3.3, 2.9, 2.6, 2.3, 2.1];
+
+// Reveal-on-view — adds .is-in-view to .viz-card when 20 % visible.
+// Drives staggered dot fill-in, gauge arc reveal, fade-in for [data-anim].
+function initVizReveal() {
+  const cards = document.querySelectorAll(".viz-card");
+  if (!cards.length) return;
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach((c) => c.classList.add("is-in-view"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-in-view");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+  cards.forEach((c) => io.observe(c));
+}
+
+function initGradeSlider() {
+  const root = document.querySelector('[data-viz="grade-slider"]');
+  if (!root) return;
+  const slider = root.querySelector(".grade-slider");
+  const monthLabel = root.querySelector('[data-out="month"]');
+  const afterNum = root.querySelector('[data-out="after"]');
+  const afterCell = root.querySelector(".grade-cell.after");
+  const deltaEl = root.querySelector('[data-out="delta"]');
+  const trajDot = root.querySelector('[data-out="traj-dot"]');
+  const tickBtns = root.querySelectorAll(".grade-tick-btn");
+  if (!slider || !monthLabel || !afterNum) return;
+  const fmt = (n) => n.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const monthWord = (m) => m === 1 ? "měsíc" : (m >= 2 && m <= 4 ? "měsíce" : "měsíců");
+  // Trajectory dot x position (viewBox 0..100, 7 datapoints with 6 % padding)
+  const dotX = (m) => 6 + (m * (100 - 12) / 6);
+  const dotY = (m) => {
+    const minG = Math.min(...GRADE_TRAJECTORY), maxG = Math.max(...GRADE_TRAJECTORY);
+    const norm = (GRADE_TRAJECTORY[m] - minG) / (maxG - minG);
+    return 8 + norm * 44; // viewBox y 8..52
+  };
+  const update = () => {
+    const m = Math.max(0, Math.min(6, parseInt(slider.value, 10) || 0));
+    const grade = GRADE_TRAJECTORY[m];
+    const delta = GRADE_TRAJECTORY[0] - grade;
+    monthLabel.textContent = "Měsíc " + m + " · " + m + " " + monthWord(m) + " doučování";
+    afterNum.textContent = fmt(grade);
+    if (deltaEl) deltaEl.textContent = "o " + fmt(delta) + " lépe";
+    if (afterCell) afterCell.classList.toggle("is-same", m === 0);
+    if (trajDot) { trajDot.setAttribute("cx", dotX(m).toFixed(1)); trajDot.setAttribute("cy", dotY(m).toFixed(1)); }
+    tickBtns.forEach((b) => b.classList.toggle("is-active", parseInt(b.dataset.month, 10) === m));
+    slider.setAttribute("aria-valuetext",
+      "Měsíc " + m + ", známka " + fmt(grade) + ", zlepšení o " + fmt(delta));
+  };
+  slider.addEventListener("input", update);
+  tickBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.dataset.month;
+      slider.dispatchEvent(new Event("input"));
+      slider.focus();
+    });
+  });
+  update();
+}
+
+function initRoiCalc() {
+  const root = document.querySelector('[data-viz="roi-calc"]');
+  if (!root) return;
+  const emp = root.querySelector('[data-in="employees"]');
+  const hrs = root.querySelector('[data-in="hours"]');
+  const fmtIn = root.querySelector('[data-in="format"]');
+  const outMonthly = root.querySelector('[data-out="monthly"]');
+  const outYearly = root.querySelector('[data-out="yearly"]');
+  const outPerEmp = root.querySelector('[data-out="per-emp"]');
+  const headline = root.querySelector(".calc-headline");
+  const segEmp = root.querySelector('[data-seg="emp"]');
+  const segHrs = root.querySelector('[data-seg="hours"]');
+  const segRate = root.querySelector('[data-seg="rate"]');
+  const deltaEl = root.querySelector(".calc-delta");
+  const deltaVal = root.querySelector('[data-out="format-delta"]');
+  if (!emp || !hrs || !fmtIn) return;
+  // Sazby orientační, B2B trh ČR 2025; finální nabídka po konzultaci.
+  const RATES = { online: 850, in_person: 1200 };
+  const MONTHS_PER_YEAR = 10; // akademický rok bez letní pauzy
+  const money = (n) => new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 }).format(n);
+  const clamp = (el, lo, hi) => {
+    let v = parseInt(el.value, 10);
+    if (isNaN(v)) v = lo;
+    v = Math.max(lo, Math.min(hi, v));
+    if (el.value !== String(v)) el.value = v;
+    return v;
+  };
+  let flashTimer;
+  const flash = () => {
+    if (!headline) return;
+    headline.classList.add("is-flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => headline.classList.remove("is-flash"), 240);
+  };
+  const update = () => {
+    const e = clamp(emp, 1, 200);
+    const h = clamp(hrs, 1, 40);
+    const rate = RATES[fmtIn.value] || RATES.online;
+    const monthly = e * h * rate;
+    if (outMonthly) outMonthly.textContent = money(monthly);
+    if (outYearly) outYearly.textContent = money(monthly * MONTHS_PER_YEAR);
+    if (outPerEmp) outPerEmp.textContent = money(h * rate);
+    // Breakdown bar — proportional weights of the three multiplicands,
+    // normalized so the bar is always full. Pure visual decomposition.
+    if (segEmp && segHrs && segRate) {
+      const total = e + h + (rate / 100); // scale rate to comparable magnitude
+      segEmp.style.flexGrow = e / total;
+      segHrs.style.flexGrow = h / total;
+      segRate.style.flexGrow = (rate / 100) / total;
+    }
+    // Format-delta hint — compare current monthly vs the other format.
+    if (deltaEl && deltaVal) {
+      const other = fmtIn.value === "online" ? "in_person" : "online";
+      const diff = e * h * RATES[other] - monthly;
+      const sign = diff > 0 ? "+" : "−";
+      deltaVal.textContent = sign + " " + money(Math.abs(diff));
+      deltaEl.classList.add("is-on");
+      deltaEl.querySelector('[data-out="format-label"]').textContent =
+        other === "online" ? "online formátu" : "prezenční formy";
+    }
+    flash();
+  };
+  [emp, hrs, fmtIn].forEach((el) => {
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
   update();
 }

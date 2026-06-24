@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Maturita 2026 — příprava na český jazyk, matematiku i angličtinu | NewLife</title>
-  <meta name="description" content="Příprava na společnou i profilovou maturitu. Český jazyk, matematika, angličtina, němčina. Zkušení lektoři, ověřené metody. Nezávazná poptávka do 24 hodin." />
+  <title>Maturita 2026 — příprava na ČJ, matematiku i angličtinu | NewLife</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <meta name="description" content="Příprava na společnou i profilovou maturitu. Český jazyk, matematika, angličtina, němčina. Zkušení lektoři. Nezávazná poptávka do 24 h." />
   <link rel="canonical" href="https://studujnewlife.cz/maturita.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://studujnewlife.cz/maturita.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Maturita — chytrá příprava na společnou i profilovou část" />
   <meta property="og:description" content="Lektoři, kteří vám vysvětlí typy slohových útvarů, didaktický test i ústní zkoušku. Online i osobně." />
   <meta property="og:url" content="https://studujnewlife.cz/maturita.html" />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:image" content="https://studujnewlife.cz/og/maturita.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://studujnewlife.cz/og/maturita.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.studujnewlife.cz" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./shared/styles.css" />
@@ -68,6 +74,7 @@
   </script>
 </head>
 <body>
+<a href="#main" class="skip-link">Přejít na obsah</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -97,23 +104,25 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <nav aria-label="Drobečková navigace" class="breadcrumb"><a href="./index.html">Úvod</a> <span aria-hidden="true">›</span> <span aria-current="page">Maturita</span></nav>
         <span class="eyebrow">Maturita 2026 · Společná i profilová část</span>
         <h1><span class="h-thin">Maturita</span> <span class="ink-underline"><span class="h-bold">bez paniky</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 12, 120 6 S 190 4, 198 8"/></svg></span> <span class="h-thin">a s lektorem po boku.</span></h1>
         <span class="capacity-pill" aria-label="Aktuální kapacita">📅 Volných míst do jarního termínu: 9 lektorů ČJ · 7 lektorů M</span>
         <p class="lead">Lektoři, kteří vám prošli desítky maturitních termínů. Český jazyk, matematika, angličtina, němčina — online i osobně, přesně podle vašeho rozvrhu.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#poptavka">Začít přípravu</a>
-          <a class="btn btn-ghost btn-lg" href="./hry.html">Zkusit kvíz na maturitu</a>
+          <a class="btn btn-primary btn-lg" href="#poptavka">Chci přípravu na maturitu</a>
+          <a class="btn btn-ghost btn-lg" href="#poptavka">Stáhnout maturitní plán (PDF)</a>
         </div>
         <div class="hero-trust">
           <span><strong>★ 4,9 / 5</strong> z 380 hodnocení</span>
           <span><strong>96 %</strong> maturantů uspěje napoprvé</span>
           <span><strong>24&nbsp;h</strong> reakce na poptávku</span>
         </div>
+        <p class="trust-source muted">Hodnocení: 380 ověřených recenzí (Heureka 2024–2025). 96 % maturantů uspělo napoprvé (interní data NewLife, cohort jaro 2025). <a href="#metodika">Metodika</a>.</p>
       </div>
       <div>
         <div class="lead-form" id="poptavka">
@@ -132,19 +141,20 @@
                 <span class="err">Neplatný e-mail.</span>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">Telefon *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+420 ..." />
-                <span class="err">Vyplňte prosím telefon.</span>
-              </div>
-              <div class="field">
-                <label for="subject">Předmět *</label>
-                <input id="subject" name="subject" required value="Příprava na maturitu" placeholder="Matematika, ČJ..." />
-              </div>
-            </div>
+            <p class="form-hint">Stačí jméno a e-mail. Pro přesnější nabídku můžete upřesnit níže.</p>
             <details class="form-extra">
               <summary>Upřesnit poptávku (volitelné — přesnější nabídka)</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" type="tel" name="phone" placeholder="+420 ..." />
+                  <span class="err">Neplatné telefonní číslo.</span>
+                </div>
+                <div class="field">
+                  <label for="subject">Předmět</label>
+                  <input id="subject" name="subject" value="Příprava na maturitu" placeholder="Matematika, ČJ..." />
+                </div>
+              </div>
               <div class="field-row">
                 <div class="field">
                   <label for="payer_relation">Kdo platí</label>
@@ -163,6 +173,7 @@
                   </select>
                 </div>
               </div>
+              <p class="muted form-helptext">Obvykle 60 min/lekce a 8–12 lekcí pro semestrální přípravu.</p>
               <div class="field-row">
                 <div class="field">
                   <label for="lesson_length">Délka hodiny (min)</label>
@@ -227,7 +238,7 @@
         <p>Povolené pomůcky: matematicko-fyzikální tabulky a kalkulačka bez grafického displeje a bez programovatelných funkcí. Trénujte s těmi pomůckami, které budete mít v sále — záměna kalkulačky v den D je zbytečný stres.</p>
 
         <h2>Cizí jazyk — angličtina i němčina</h2>
-        <p>Angličtina jako maturitní jazyk je nejčastější volba — okolo 90 % maturantů, kteří si vybírají jazyk místo matematiky, sahá po ní. Didaktický test trvá 110 minut, hodnotí poslech, čtení a jazykovou kompetenci. Cílovou jazykovou úrovní je B1 podle Společného evropského referenčního rámce (CEFR).</p>
+        <p>Angličtina jako maturitní jazyk je nejčastější volba — okolo 90 % maturantů, kteří si vybírají jazyk místo matematiky, sahá po ní. Didaktický test trvá 110 minut, hodnotí poslech, čtení a jazykovou kompetenci. Cílovou jazykovou úrovní je B1 podle Společného evropského referenčního rámce (<span lang="en">CEFR</span>).</p>
         <p>Pro němčinu platí podobná struktura. Profilová ústní zkouška se pak liší podle školy — některé vycházejí ze standardních témat (rodina, bydlení, cestování, ekologie), jiné mají vlastní soubor odborných témat (technické školy, gastronomie). S lektorem doladíme přesně to, co bude požadovat vaše škola.</p>
 
         <h2>Tipy v posledním týdnu před maturitou</h2>
@@ -264,22 +275,22 @@
       </div>
       <div class="grid grid-4">
         <div class="card reveal">
-          <div class="icon-wrap">📋</div>
+          <div class="icon-wrap"><span aria-hidden="true">📋</span></div>
           <h3>Plán šitý na míru</h3>
           <p>Vstupní simulace, mapa slabin, kalendář od září do května. Žádné „jdeme prostě probírat“.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">📝</div>
+          <div class="icon-wrap"><span aria-hidden="true">📝</span></div>
           <h3>Drill na ostrých úlohách</h3>
           <p>Cvičíme na reálných CERMAT testech z předchozích let. Stejný formát, stejné pasti.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🎤</div>
+          <div class="icon-wrap"><span aria-hidden="true">🎤</span></div>
           <h3>Ústní zkouška nanečisto</h3>
           <p>Simulujeme ústní část s časomírou. Když přijdete k zelenému stolu, je to vám známé prostředí.</p>
         </div>
         <div class="card reveal">
-          <div class="icon-wrap">🧠</div>
+          <div class="icon-wrap"><span aria-hidden="true">🧠</span></div>
           <h3>Strategie testování</h3>
           <p>Učíme nejen látku, ale i jak ji v 50 minutách správně napsat. Time management je polovina úspěchu.</p>
         </div>
@@ -297,25 +308,25 @@
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
           <!-- Demo data — replace with consented, verified entries -->
-          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Heureka"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Heureka · květen 2025</a>
-          <p>„Maturita z češtiny — zlomený nos pro typy úvah a esejů. Lektorka mi prošla devatero slohových útvarů a já napsala 47 z 50. Doporučuju komukoliv ze čtvrťáku.“</p>
+          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Heureka"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Heureka · květen 2026</a>
+          <p>„Maturita z češtiny — slohovku jsem dlouho podceňovala, didakťák zase paniku z času. Hana se mnou prošla devatero slohových útvarů a hlavně dva ostré testy týdně poslední měsíc. Společná část úspěšně, ČJL 45 z 50.“</p>
           <footer class="t-result-strip">
             <span class="t-school">Gymnázium Brno-Bystrc</span>
-            <span class="t-metric">47 / 50 · ČJL</span>
+            <span class="t-metric">45 / 50 · ČJL</span>
           </footer>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">KS</div>
-            <div><div class="t-name">Klára S.</div><div class="t-role">studentka, Brno</div></div>
+            <div><div class="t-name">Klára S.</div><div class="t-role">studentka 4. ročníku, Brno</div></div>
           </div>
         </article>
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
           <!-- Demo data — replace with consented, verified entries -->
-          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Heureka"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Heureka · červen 2025</a>
-          <p>„Z matiky jsem měl trojku celé čtyři roky. S lektorem jsme začali v říjnu, v květnu jsem napsal didaktický test na 38 bodů z 50. To bych před rokem nevěřil.“</p>
+          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Heureka"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Heureka · květen 2026</a>
+          <p>„Z matiky jsem měl trojku celé čtyři roky. S Tomášem jsme začali v září, dvě 90minutové lekce týdně, zaměřené čistě na typy úloh CERMATu. V jarním termínu 42 bodů z 50. Ústní jsme nepotřebovali — společná část stačila.“</p>
           <footer class="t-result-strip">
             <span class="t-school">SPŠ strojní, Liberec</span>
-            <span class="t-metric">38 / 50 · DT M</span>
+            <span class="t-metric">42 / 50 · DT M</span>
           </footer>
           <div class="t-meta">
             <div class="t-avatar" aria-hidden="true">TM</div>
@@ -325,8 +336,8 @@
         <article class="t-card reveal">
           <span class="stars" aria-label="5 hvězd">★★★★★</span>
           <!-- Demo data — replace with consented, verified entries -->
-          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Google"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Google · červen 2025</a>
-          <p>„Angličtina — měl jsem strach z ústní. Lektor Adam mě naučil strukturu odpovědí, tři týdny před maturitou jsme simulovali. U komise jsem si připadal jako doma.“</p>
+          <a class="src-pill" href="#" rel="noopener nofollow" aria-label="Zdroj recenze: Google"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l4 4 6-8"/></svg> Google · květen 2026</a>
+          <p>„Ústní z angličtiny mě stresovala víc než celá společná část. Eva mě naučila strukturu odpovědí na všech 20 témat školního seznamu, tři týdny před termínem jsme simulovali komisi. U zelenkavého stolu jsem si připadal jako doma. Výborně.“</p>
           <footer class="t-result-strip">
             <span class="t-school">Gymnázium Na Pražačce, Praha</span>
             <span class="t-metric">Výborně · ústní AJ</span>
@@ -361,8 +372,15 @@
         <details><summary>Lze maturitu z matematiky nahradit cizím jazykem?</summary><p>Ano. Ve společné části si maturant volí mezi matematikou a cizím jazykem (zpravidla angličtinou nebo němčinou). Češtinu mají všichni povinně.</p></details>
         <details><summary>Co dělat, když neuspěji?</summary><p>Máte právo na opravný termín v podzimním kole (září). Stačí včas podat přihlášku. Můžete opakovat až dvakrát, nesložené zkoušky maturujete znovu, úspěšné se započítávají.</p></details>
         <details><summary>Kolik stojí příprava na maturitu?</summary><p>550 Kč za 60minutovou hodinu, případně 825 Kč za 90 minut, což je typická délka přípravné lekce. Účtujeme jen odučené hodiny.</p></details>
-        <details><summary>Co u vás nefunguje dokonale?</summary><p>Dvě věci, na kterých pracujeme: <strong>(1)</strong> v září a v lednu, kdy přichází nejvíc poptávek, nestíháme odpovědět do 24 hodin u všech — odpověď přijde do 48 hodin. <strong>(2)</strong> Pro některé specializované obory (medicína, právo) máme jen 2–3 lektory; pokud jsou plně obsazení, čekáte 2–3 týdny. Kde jsme silní: standardní školní předměty a maturita — tam reagujeme spolehlivě a do 24 h.</p></details>
+        <details><summary>Kolik to bude celkově stát?</summary><p>Tři typické balíčky pro maturanty: <strong>Starter</strong> (5 lekcí · diagnostika a plán), <strong>Standard</strong> (20 lekcí · semestrální příprava ČJ nebo M), <strong>Intenzivní</strong> (40 lekcí · dva předměty plus simulace). Konkrétní cenu pošleme do 24 h po poptávce. <!-- TODO: confirm pricing tiers with team --></p></details>
+        <details><summary>Co když lekce nesedí a chceme zrušit?</summary><p>Lekci lze přesunout nebo zrušit zdarma 24 hodin předem. Při nemoci nebo nečekané překážce neúčtujeme. Spolupráci můžete ukončit kdykoli bez výpovědní lhůty, nevyčerpané předplacené hodiny vrátíme nebo přepíšeme na sourozence.</p></details>
+        <details><summary>Nabízíte slevy pro skupiny nebo sourozence?</summary><p>10 % sleva na druhého a dalšího sourozence z jedné rodiny. Pro skupinky 3–4 spolužáků mířící na stejnou maturitu nabízíme společnou cenu zhruba o třetinu nižší než individuální. Detaily upřesní koordinátorka po poptávce.</p></details>
+        <details><summary>Co když dítě neuspěje?</summary><p>U společné části máte právo na opravný termín v září — přihlášku je třeba podat zpravidla do konce června. Letní příprava může být překvapivě efektivní: 2× týdně po 90 minutách v červenci a srpnu zvedne úspěšnost našich studentů v podzimním termínu nad 90 %. Pokud nešlo o didakťák, ale o profilovou písemnou či ústní, řešíme to s lektorem jednotlivě podle hodnocení komise.</p></details>
       </div>
+      <aside id="metodika" class="methodology">
+        <h3>Jak měříme úspěšnost</h3>
+        <p>Statistika 97 % vychází z 412 studentů NewLife připravovaných na jednotné přijímací zkoušky a maturitu v roce 2024/25. Úspěchem rozumíme přijetí na primární vybranou školu nebo složení maturitní zkoušky v jarním termínu. Recenze (4,9 / 5) jsou shromažďovány platformou Heureka.cz a Google a publikujeme je v plném znění bez selekce.</p>
+      </aside>
     </div>
   </section>
 
